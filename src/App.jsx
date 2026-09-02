@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ThemeProvider } from './context/ThemeContext';
 import { useSmoothScroll } from './lib/useSmoothScroll';
 import { EASE } from './lib/motion';
 import AuroraBackground from './components/ui/AuroraBackground';
@@ -9,42 +10,25 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Exploring from './components/Exploring';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import BuyMeCoffee from './components/BuyMeCoffee';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 
-export default function App() {
+function PortfolioApp() {
   const [loading, setLoading] = useState(true);
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') || 'light';
-    }
-    return 'light';
-  });
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
-  // Premium smooth scroll kicks in once the intro is done.
+  // Smooth scroll enabled once loader completes
   useSmoothScroll({ enabled: !loading });
 
   return (
-    <div className="grain-overlay">
-      {/* Persistent bright aurora backdrop */}
+    <div className="relative min-h-screen bg-canvas text-text-primary selection:bg-accent-subtle selection:text-accent-brand">
+      {/* Background Ambience */}
       <AuroraBackground />
 
-      {/* Cinematic entry */}
+      {/* Intro Loader */}
       <AnimatePresence mode="wait">
         {loading && <Loader key="loader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
@@ -53,17 +37,18 @@ export default function App() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, ease: EASE.expo }}
-          className="relative min-h-screen text-ink"
+          transition={{ duration: 0.6, ease: EASE.expo }}
+          className="relative flex min-h-screen flex-col"
         >
           <CustomCursor />
-          <Navbar theme={theme} toggleTheme={toggleTheme} />
+          <Navbar />
 
           <main className="relative z-10 flex w-full flex-col">
             <Hero />
             <About />
             <Skills />
             <Projects />
+            <Exploring />
             <Journey />
             <Contact />
             <BuyMeCoffee />
@@ -73,5 +58,13 @@ export default function App() {
         </motion.div>
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioApp />
+    </ThemeProvider>
   );
 }
