@@ -1,83 +1,142 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Terminal, Layers, Zap, Database, Server, Cpu, Webhook,
-  Smartphone, GitBranch, ExternalLink, Globe, Palette,
+  Code2,
+  Layout,
+  Server,
+  Database,
+  BrainCircuit,
+  TerminalSquare,
+  Sparkles,
+  Layers,
 } from 'lucide-react';
 import SectionShell from './ui/SectionShell';
-import { VIEWPORT, staggerContainer } from '../lib/motion';
+import { skillCategories } from '../data/skills';
+import { VIEWPORT, staggerContainer, fadeUp } from '../lib/motion';
 
-const SKILLS = [
-  { icon: Terminal, name: 'Python', category: 'Backend / ML', desc: 'Core scripting, automation pipelines, and machine learning architectures.' },
-  { icon: Layers, name: 'React', category: 'Frontend Core', desc: 'Declarative component styling, state orchestration, and high-fps rendering.' },
-  { icon: Zap, name: 'Next.js & TS', category: 'Full-Stack Web', desc: 'Type-safe App Router architecture, Server Actions, stateful dashboards, and SEO optimization.' },
-  { icon: Database, name: 'Firebase', category: 'Cloud Database', desc: 'Realtime data synchronize, Firestore models, cloud storage, and secure authentication.' },
-  { icon: Server, name: 'FastAPI', category: 'Microservices', desc: 'High-performance Python microservices, validation, auto documentation.' },
-  { icon: Cpu, name: 'AI/ML & Gemini', category: 'Intelligent Systems', desc: 'Gemini API integrations, conversational prompt engineering, and semantic AI search agents.' },
-  { icon: Webhook, name: 'Real-Time WebRTC', category: 'Real-Time Systems', desc: 'Low-latency WebSockets (Socket.io), end-to-end encrypted (E2EE) chat rooms, and WebRTC video.' },
-  { icon: Smartphone, name: 'Hybrid Mobile', category: 'Cross-Platform', desc: 'Wrapping web apps into native Android applications using Capacitor and custom gradle tools.' },
-  { icon: GitBranch, name: 'GitHub', category: 'Version Control', desc: 'Distributed revisioning, branches management, workflows automation.' },
-  { icon: ExternalLink, name: 'APIs Integration', category: 'Connectivity', desc: 'Rest protocols, third-party hooks, secure OAuth integrations, rapid ingest pipelines.' },
-  { icon: Globe, name: 'Vercel & Render', category: 'Hosting / DevOps', desc: 'Continuous deployment for frontends, preview builds, Docker containers, and cron tasks.' },
-  { icon: Palette, name: 'UI/UX & Framer', category: 'SaaS Design', desc: 'Apple-level minimal layouts, high-fidelity responsive forms, Framer Motion, and aesthetic glassmorphism.' },
-];
-
-const pill = {
-  hidden: { y: 24, opacity: 0, scale: 0.94 },
-  show: { y: 0, opacity: 1, scale: 1, transition: { type: 'spring', damping: 20, stiffness: 130 } },
+const CATEGORY_ICONS = {
+  languages: Code2,
+  frontend: Layout,
+  backend: Server,
+  databases: Database,
+  'ai-ml': BrainCircuit,
+  'tools-platforms': TerminalSquare,
+  'creative-motion': Sparkles,
 };
 
-function SkillPill({ skill, index }) {
-  const { icon: Icon, name, category, desc } = skill;
-  return (
-    <motion.div variants={pill} className="group relative">
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 5 + (index % 4), repeat: Infinity, ease: 'easeInOut', delay: (index % 5) * 0.4 }}
-        className="flex cursor-default items-center gap-3 rounded-full glass-card px-4 py-2.5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-aurora-violet/40 group-hover:shadow-[0_16px_40px_rgba(138,124,255,0.18)]"
-      >
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-ink/5 bg-white/70">
-          <Icon className="h-4 w-4 text-aurora-indigo" />
-        </span>
-        <span className="text-sm font-semibold text-ink">{name}</span>
-        <span className="hidden rounded-full bg-ink/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-ink-mute sm:inline">
-          {category}
-        </span>
-      </motion.div>
-
-      {/* Hover description popover (fine-pointer); accessible copy always in DOM */}
-      <div className="pointer-events-none absolute left-1/2 bottom-full z-20 mb-3 hidden w-64 -translate-x-1/2 translate-y-2 rounded-2xl glass-panel p-4 opacity-0 shadow-glass-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 md:block">
-        <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-aurora-indigo">
-          {category}
-        </span>
-        <p className="text-xs leading-relaxed text-ink-soft">{desc}</p>
-      </div>
-      <span className="sr-only">{desc}</span>
-    </motion.div>
-  );
-}
-
 export default function Skills() {
+  const [activeTab, setActiveTab] = useState('all');
+
+  const filteredCategories =
+    activeTab === 'all'
+      ? skillCategories
+      : skillCategories.filter((cat) => cat.id === activeTab);
+
   return (
     <SectionShell
       id="skills"
       eyebrow="Technical Stack"
       title="Engineering"
-      accent="capabilities"
-      align="center"
-      className="border-t border-ink/5"
-      intro="A toolkit spanning intelligent systems, real-time infrastructure, and premium interface design."
+      accent="competencies"
+      className="border-t border-border-subtle"
+      intro="Structured across core languages, scalable backends, real-time infrastructure, and user interfaces."
     >
-      <motion.div
-        variants={staggerContainer(0.06)}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT}
-        className="flex flex-wrap items-center justify-center gap-3 md:gap-4"
-      >
-        {SKILLS.map((skill, i) => (
-          <SkillPill key={skill.name} skill={skill} index={i} />
-        ))}
-      </motion.div>
+      {/* Category Filter Pills */}
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('all')}
+          className={`rounded-full px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+            activeTab === 'all'
+              ? 'bg-text-primary text-canvas shadow-subtle'
+              : 'border border-border-subtle bg-surface text-text-secondary hover:text-text-primary hover:border-border-strong'
+          }`}
+        >
+          All Domains
+        </button>
+
+        {skillCategories.map((cat) => {
+          const Icon = CATEGORY_ICONS[cat.id] || Layers;
+          const isActive = activeTab === cat.id;
+
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setActiveTab(cat.id)}
+              className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? 'bg-text-primary text-canvas shadow-subtle'
+                  : 'border border-border-subtle bg-surface text-text-secondary hover:text-text-primary hover:border-border-strong'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{cat.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Structured Category Cards */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          variants={staggerContainer(0.06)}
+          initial="hidden"
+          animate="show"
+          viewport={VIEWPORT}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredCategories.map((category) => {
+            const CatIcon = CATEGORY_ICONS[category.id] || Layers;
+
+            return (
+              <motion.div
+                key={category.id}
+                variants={fadeUp}
+                className="glass-card flex flex-col rounded-3xl p-6 border border-border-subtle hover:border-border-strong"
+              >
+                {/* Category Header */}
+                <div className="flex items-center justify-between border-b border-border-subtle pb-4 mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-surface">
+                      <CatIcon className="h-4 w-4" style={{ color: 'var(--color-accent-brand)' }} />
+                    </span>
+                    <h3 className="font-semibold text-sm text-text-primary uppercase tracking-wider font-mono">
+                      {category.name}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] text-text-muted">
+                    {category.skills.length} skills
+                  </span>
+                </div>
+
+                {/* Skills List */}
+                <div className="flex flex-col gap-3 flex-1">
+                  {category.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="group flex flex-col rounded-xl border border-transparent p-2.5 transition-colors hover:border-border-subtle hover:bg-surface-hover"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-xs text-text-primary group-hover:text-text-primary">
+                          {skill.name}
+                        </span>
+                        <span className="rounded-md border border-border-subtle bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-text-muted">
+                          {skill.level}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-relaxed text-text-muted">
+                        {skill.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
     </SectionShell>
   );
 }
