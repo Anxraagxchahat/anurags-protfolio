@@ -1,145 +1,139 @@
-import { lazy, Suspense, useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ArrowDown, Zap, Layers, Code, Sparkles, CheckCircle } from 'lucide-react';
 import Eyebrow from './ui/Eyebrow';
 import MagneticButton from './ui/MagneticButton';
 import CountUp from './ui/CountUp';
-import TypingText from './ui/TypingText';
-import { staggerContainer, fadeUpBlur, scaleIn, EASE } from '../lib/motion';
+import { siteConfig } from '../data/siteConfig';
+import { socialLinks } from '../data/socialLinks';
+import { staggerContainer, fadeUpBlur, scaleIn } from '../lib/motion';
 import { useReducedMotion } from '../lib/useReducedMotion';
-
-const CrystalCanvas = lazy(() => import('./three/CrystalCanvas'));
 
 const STATS = [
   { icon: Layers, label: 'Startups', end: 2, suffix: '+' },
-  { icon: Code, label: 'Projects', end: 5, suffix: '+' },
-  { icon: Sparkles, label: 'Core Stack', text: 'AI/ML' },
+  { icon: Code, label: 'Shipped Systems', end: 8, suffix: '+' },
+  { icon: Sparkles, label: 'Core Focus', text: 'AI/ML' },
   { icon: CheckCircle, label: 'Status', text: 'Live' },
 ];
 
-const BADGES = [
-  { emoji: '\u{1F680}', label: 'STARTUP BUILDER', pos: '-top-5 -left-5', delay: 0 },
-  { emoji: '\u26A1', label: '5+ PRODUCTS', pos: '-bottom-4 -right-5', delay: 1 },
-  { emoji: '\u{1F525}', label: 'AI/ML', pos: 'top-6 -right-7', delay: 0.5 },
-];
-
-/** Bright CSS fallback orb for reduced-motion / low-power / no-WebGL. */
-function CrystalFallback() {
-  return (
-    <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-      <div
-        className="h-64 w-64 rounded-full opacity-80 blur-[2px]"
-        style={{
-          background:
-            'radial-gradient(circle at 35% 30%, #ffffff, #cfd6ff 30%, #8A7CFF 62%, #5FD0E6 90%)',
-          boxShadow: '0 30px 80px rgba(138,124,255,0.35)',
-        }}
-      />
-    </div>
-  );
-}
-
 export default function Hero() {
   const sectionRef = useRef(null);
-  const { reducedMotion, lowPower, webgl } = useReducedMotion();
-  const useFallback = reducedMotion || lowPower || !webgl;
+  const { reducedMotion } = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 120]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, reducedMotion ? 1 : 0]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 80]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reducedMotion ? 1 : 0]);
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-16 pt-32 md:pt-28"
+      className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-16 pt-32 md:pt-36"
     >
+      <div className="absolute inset-0 grid-bg-overlay opacity-40 pointer-events-none" />
+
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8"
+        className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8"
       >
-        {/* Left: copy */}
+        {/* Left: Product Builder Positioning */}
         <motion.div
-          variants={staggerContainer(0.12, 0.7)}
+          variants={staggerContainer(0.1, 0.2)}
           initial="hidden"
           animate="show"
-          className="flex flex-col items-start gap-7 text-left lg:col-span-7"
+          className="flex flex-col items-start gap-6 text-left lg:col-span-7"
         >
-          <motion.div variants={fadeUpBlur}>
-            <Eyebrow animate={false}>Founder @ OpportunityX</Eyebrow>
+          <motion.div variants={fadeUpBlur} className="flex flex-wrap items-center gap-3">
+            <Eyebrow animate={false}>{siteConfig.role}</Eyebrow>
+            <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-1 font-mono text-[11px] text-text-secondary">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: 'var(--color-accent-brand)' }}
+              />
+              <span>{siteConfig.status.label}</span>
+            </div>
           </motion.div>
 
           <motion.h1
             variants={fadeUpBlur}
-            className="text-6xl font-semibold leading-[0.9] tracking-tightest sm:text-7xl lg:text-8xl xl:text-[8.5rem]"
+            className="text-5xl font-bold leading-[0.95] tracking-tightest sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
           >
-            <span className="block text-ink">ANURAG</span>
-            <span className="aurora-text block">VERMA</span>
+            <span className="block text-text-primary">ANURAG</span>
+            <span className="block" style={{ color: 'var(--color-accent-brand)' }}>
+              VERMA
+            </span>
           </motion.h1>
 
-          <motion.div
-            variants={fadeUpBlur}
-            className="max-w-xl text-lg font-medium leading-snug text-ink-soft md:text-xl"
-          >
-            <span className="font-serif-accent text-2xl text-ink md:text-[1.7rem]">
-              Building products for students
-            </span>
-            <br />
-            <TypingText text="with AI/ML & Full Stack Web." className="text-ink-soft" />
+          <motion.div variants={fadeUpBlur} className="max-w-xl space-y-3">
+            <div className="font-mono text-sm font-semibold tracking-wider text-text-muted uppercase">
+              {siteConfig.motto}
+            </div>
+            <p className="text-base font-normal leading-relaxed text-text-secondary md:text-lg">
+              BCA Data Science &amp; AI student engineering high-performance web applications,
+              real-time microservices, and student career accelerators. Currently scaling the{' '}
+              <strong className="font-semibold text-text-primary">OpportunityX</strong> ecosystem.
+            </p>
           </motion.div>
 
-          <motion.p
-            variants={fadeUpBlur}
-            className="max-w-xl text-pretty text-[15px] leading-relaxed text-ink-mute md:text-base"
-          >
-            Started coding in <strong className="font-semibold text-ink">october 2025</strong>. Currently
-            exploring AI/ML, full stack development, and building{' '}
-            <strong className="font-semibold text-ink">OpportunityX</strong>, a platform helping
-            students discover hackathons, internships, jobs, scholarships, and opportunities in one
-            place.
-          </motion.p>
-
-          <motion.div variants={fadeUpBlur} className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <motion.div variants={fadeUpBlur} className="flex flex-wrap items-center gap-3 pt-1">
             <MagneticButton
               href="#projects"
               variant="primary"
               disabled={reducedMotion}
               icon={<Zap className="h-4 w-4" />}
             >
-              Explore Projects
+              Explore Shipped Work
             </MagneticButton>
             <MagneticButton
-              href="https://opportunity-x.vercel.app"
+              href="https://opportunityx.co.in"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
               disabled={reducedMotion}
               icon={<ArrowUpRight className="h-4 w-4" />}
             >
-              View OpportunityX
+              OpportunityX Live
             </MagneticButton>
           </motion.div>
 
-          {/* Stats */}
+          {/* Social Developer Links */}
+          <motion.div variants={fadeUpBlur} className="flex flex-wrap items-center gap-4 text-xs">
+            <span className="font-mono uppercase text-text-muted tracking-wider text-[10px]">
+              Networks:
+            </span>
+            {socialLinks.slice(0, 3).map((item) => (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-text-secondary transition-colors hover:text-text-primary underline decoration-border-strong underline-offset-4"
+              >
+                {item.name}
+              </a>
+            ))}
+          </motion.div>
+
+          {/* Quick Metrics Bar */}
           <motion.div
             variants={fadeUpBlur}
-            className="grid w-full grid-cols-2 gap-3 border-t border-ink/[0.06] pt-7 md:grid-cols-4"
+            className="grid w-full grid-cols-2 gap-3 border-t border-border-subtle pt-6 md:grid-cols-4"
           >
             {STATS.map(({ icon: Icon, label, end, suffix, text }) => (
               <div
                 key={label}
-                className="glass-card glass-card-hover flex flex-col gap-1.5 rounded-2xl p-4"
+                className="glass-card flex flex-col gap-1.5 rounded-2xl p-3.5"
               >
-                <div className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-aurora-indigo" />
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-ink-mute">
+                <div className="flex items-center gap-2 text-text-muted">
+                  <Icon className="h-3.5 w-3.5" style={{ color: 'var(--color-accent-brand)' }} />
+                  <span className="font-mono text-[10px] uppercase tracking-wider">
                     {label}
                   </span>
                 </div>
-                <span className="text-2xl font-semibold tracking-tight text-ink">
+                <span className="text-xl font-bold tracking-tight text-text-primary font-mono">
                   {text ? text : <CountUp end={end} suffix={suffix} />}
                 </span>
               </div>
@@ -147,7 +141,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right: crystal + floating photo card */}
+        {/* Right: Clean Ambient Glow & Portrait Card */}
         <motion.div
           variants={scaleIn}
           initial="hidden"
@@ -155,52 +149,51 @@ export default function Hero() {
           className="relative flex items-center justify-center lg:col-span-5"
           style={{ perspective: 1200 }}
         >
-          {/* Ambient 3D crystal behind the card */}
-          <div className="pointer-events-none absolute inset-0 -z-0 scale-125">
-            {useFallback ? (
-              <CrystalFallback />
-            ) : (
-              <Suspense fallback={<CrystalFallback />}>
-                <CrystalCanvas reduced={reducedMotion} />
-              </Suspense>
-            )}
+          {/* Subtle soft ambient glow behind the card */}
+          <div className="pointer-events-none absolute inset-0 -z-0 flex items-center justify-center scale-110" aria-hidden="true">
+            <div
+              className="h-72 w-72 rounded-full opacity-25 blur-3xl"
+              style={{
+                background: 'radial-gradient(circle, var(--color-accent-brand) 0%, transparent 70%)',
+              }}
+            />
           </div>
 
-          {/* Floating glass ID card */}
+          {/* Floating Glass Profile Card */}
           <motion.div
-            animate={reducedMotion ? undefined : { y: [0, -12, 0] }}
+            animate={reducedMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            className="group relative aspect-[3/4] w-[280px] sm:w-[320px] md:w-[360px]"
+            className="group relative aspect-[3/4] w-[280px] sm:w-[320px] md:w-[340px]"
           >
-            <div className="glass-panel relative h-full w-full rounded-[2rem] p-3.5 shadow-glass-xl">
-              {BADGES.map((b) => (
-                <motion.div
-                  key={b.label}
-                  animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
-                  transition={{ duration: 4 + b.delay, repeat: Infinity, ease: 'easeInOut', delay: b.delay }}
-                  className={`absolute z-20 flex items-center gap-1.5 rounded-xl bg-white/80 px-3 py-2 text-[9px] font-bold text-ink shadow-glass backdrop-blur-md ${b.pos}`}
-                >
-                  <span>{b.emoji}</span>
-                  <span className="tracking-wide">{b.label}</span>
-                </motion.div>
-              ))}
+            <div className="glass-panel relative h-full w-full rounded-3xl p-3 shadow-glass-xl border border-border-subtle">
+              {/* Badge Overlay */}
+              <div className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3 py-1 font-mono text-[10px] font-bold text-text-primary shadow-subtle">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-accent-brand)' }} />
+                <span>BUILDER</span>
+              </div>
 
-              <div className="relative h-full w-full overflow-hidden rounded-[1.4rem] bg-paper-soft">
+              <div className="relative h-full w-full overflow-hidden rounded-2xl bg-surface">
                 <img
-                  src="/anurag.jpg"
+                  src="/portrait3.jpg"
                   alt="Anurag Verma"
-                  width="360"
-                  height="480"
+                  width="340"
+                  height="450"
                   loading="eager"
-                  className="h-full w-full scale-105 object-cover object-center grayscale-[0.35] transition-all duration-700 ease-out group-hover:scale-100 group-hover:grayscale-0"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  onError={(e) => {
+                    // Fallback if portrait3.jpg has path issues
+                    if (e.currentTarget.src !== '/anurag.jpg') {
+                      e.currentTarget.src = '/anurag.jpg';
+                    }
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-transparent" />
-                <div className="absolute inset-x-3 bottom-3 flex flex-col rounded-xl border border-white/60 bg-white/60 p-3 backdrop-blur-md">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-x-3 bottom-3 flex flex-col rounded-xl border border-white/10 bg-black/50 p-3 backdrop-blur-md text-white">
+                  <span className="text-xs font-bold uppercase tracking-wider">
                     Anurag Verma
                   </span>
-                  <span className="text-[9px] font-medium tracking-wide text-ink-mute">
-                    Founder &amp; Developer
+                  <span className="text-[10px] text-zinc-300 font-mono">
+                    Founder @ OpportunityX
                   </span>
                 </div>
               </div>
@@ -213,16 +206,16 @@ export default function Hero() {
       <motion.a
         href="#about"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.5 }}
-        transition={{ delay: 2, duration: 1, ease: EASE.expo }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-ink-mute transition-opacity hover:opacity-100 md:flex"
+        animate={{ opacity: 0.6 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-text-muted transition-opacity hover:opacity-100 md:flex"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.25em]">Scroll</span>
         <motion.span
-          animate={{ y: [0, 6, 0] }}
+          animate={{ y: [0, 5, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ArrowDown className="h-4 w-4" />
+          <ArrowDown className="h-3.5 w-3.5" />
         </motion.span>
       </motion.a>
     </section>
