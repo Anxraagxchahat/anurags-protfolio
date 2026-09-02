@@ -174,18 +174,12 @@ export default function Hero() {
 
               <div className="relative h-full w-full overflow-hidden rounded-2xl bg-surface">
                 <img
-                  src="/portrait3.jpg"
-                  alt="Anurag Verma"
+                  src="/anurag.jpg"
+                  alt="Anurag Verma - Founder @ OpportunityX"
                   width="340"
                   height="450"
                   loading="eager"
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                  onError={(e) => {
-                    // Fallback if portrait3.jpg has path issues
-                    if (e.currentTarget.src !== '/anurag.jpg') {
-                      e.currentTarget.src = '/anurag.jpg';
-                    }
-                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-x-3 bottom-3 flex flex-col rounded-xl border border-white/10 bg-black/50 p-3 backdrop-blur-md text-white">
