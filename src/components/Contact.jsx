@@ -1,32 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Send, ArrowRight, MessageSquare } from 'lucide-react';
+import { Mail, Send, ArrowRight, MessageSquare, Check } from 'lucide-react';
 import SectionShell from './ui/SectionShell';
+import { socialLinks } from '../data/socialLinks';
 import { VIEWPORT, EASE } from '../lib/motion';
 
-const Github = (props) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const Linkedin = (props) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const SOCIALS = [
-  { name: 'GitHub', url: 'https://github.com/Anxraagxchahat', icon: <Github className="h-5 w-5" />, label: 'View Codebases' },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/anurag-verma-388238246/', icon: <Linkedin className="h-5 w-5" />, label: "Let's Network" },
-  { name: 'Email', url: 'mailto:anurag@opportunityx.co.in', icon: <Mail className="h-5 w-5" />, label: 'Direct Drop' },
-];
-
 const FIELD_CLASS =
-  'w-full rounded-xl border border-ink/8 bg-white/50 px-4 py-3 text-sm text-ink placeholder-ink-mute outline-none transition-all duration-300 focus:border-aurora-violet/50 focus:bg-white/80 focus:ring-2 focus:ring-aurora-violet/15';
+  'w-full rounded-xl border border-border-subtle bg-surface px-4 py-3 text-sm text-text-primary placeholder:text-text-muted outline-none transition-all duration-200 focus:border-border-strong focus:bg-surface-elevated focus:ring-1 focus:ring-border-strong';
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -53,7 +33,7 @@ export default function Contact() {
           name: formState.name,
           email: formState.email,
           message: formState.message,
-          _subject: `New Portfolio Message from ${formState.name}`,
+          _subject: `New Developer Portfolio Message from ${formState.name}`,
           _captcha: 'false',
         }),
       });
@@ -66,8 +46,11 @@ export default function Contact() {
           setFormState({ name: '', email: '', message: '' });
           setTimeout(() => {
             setSubmitted(false);
-          }, 5000);
-        } else if (data.message && (data.message.includes('Activation') || data.message.includes('activate'))) {
+          }, 6000);
+        } else if (
+          data.message &&
+          (data.message.includes('Activation') || data.message.includes('activate'))
+        ) {
           setSubmitted(true);
           setActivationRequired(true);
           setFormState({ name: '', email: '', message: '' });
@@ -75,11 +58,11 @@ export default function Contact() {
           setError(data.message || 'Failed to send message. Please try again.');
         }
       } else {
-        setError('Failed to send message. Please try again or email directly.');
+        setError('Failed to send message. Please try again or reach out directly via email.');
       }
     } catch (err) {
       console.error(err);
-      setError('An error occurred. Please check your connection and try again.');
+      setError('A network error occurred. Please check your connection or email directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -88,77 +71,83 @@ export default function Contact() {
   return (
     <SectionShell
       id="contact"
-      eyebrow="Connect"
-      title="Start a"
-      accent="conversation"
-      className="border-t border-ink/5"
+      eyebrow="Direct Line"
+      title="Open for"
+      accent="collaborations"
+      className="border-t border-border-subtle"
+      intro="Actively seeking software engineering internships, technical collaborations, and product-building opportunities."
     >
-      <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Left: Contact Narrative & Direct Channels */}
         <div className="flex flex-col justify-between gap-8 lg:col-span-5">
           <div className="space-y-4">
-            <h3 className="text-2xl font-semibold tracking-tight text-ink">
-              Let&apos;s build something game-changing.
+            <h3 className="text-2xl font-bold tracking-tight text-text-primary md:text-3xl">
+              Let&apos;s build high-leverage products together.
             </h3>
-            <p className="text-[15px] leading-relaxed text-ink-mute">
-              Whether you want to discuss AI/ML microservices, full-stack architectures, student
-              opportunity frameworks, or collaborate on OpportunityX, my inbox is always open.
+            <p className="text-sm leading-relaxed text-text-secondary">
+              Whether you want to discuss full-stack FastAPI + React architectures, AI/ML
+              integrations, opportunity accessibility frameworks, or discuss an internship role, my
+              inbox is open.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-ink-mute">
-              Founder Connects
+            <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+              Direct Channels
             </span>
-            {SOCIALS.map((soc) => (
+            {socialLinks.map((soc) => (
               <a
                 key={soc.name}
                 href={soc.url}
                 target={soc.url.startsWith('mailto:') ? undefined : '_blank'}
                 rel={soc.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                className="group flex items-center justify-between rounded-2xl glass-card glass-card-hover p-4"
+                className="group flex items-center justify-between rounded-2xl glass-card p-4 border border-border-subtle transition-all duration-200 hover:border-border-strong hover:bg-surface-hover"
               >
-                <div className="flex items-center gap-4">
-                  <span className="rounded-xl border border-ink/5 bg-white/60 p-3 text-ink-soft transition-colors group-hover:text-aurora-indigo">
-                    {soc.icon}
-                  </span>
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-surface text-text-primary">
+                    <Mail className="h-4 w-4" style={{ color: 'var(--color-accent-brand)' }} />
+                  </div>
                   <div>
-                    <div className="text-sm font-semibold text-ink">{soc.name}</div>
-                    <div className="text-xs text-ink-mute">{soc.label}</div>
+                    <div className="text-xs font-bold text-text-primary">{soc.name}</div>
+                    <div className="text-[11px] text-text-muted font-mono">{soc.label}</div>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-ink-mute transition-all duration-200 group-hover:translate-x-1 group-hover:text-aurora-indigo" />
+                <ArrowRight className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-text-primary" />
               </a>
             ))}
           </div>
 
-          <div className="hidden items-center gap-3 text-xs font-medium text-ink-mute lg:flex">
-            <MessageSquare className="h-4 w-4 text-aurora-indigo" />
+          <div className="flex items-center gap-2.5 text-xs font-mono text-text-muted">
+            <MessageSquare className="h-4 w-4 text-emerald-500" />
             <span>Response time: Typically under 4 hours.</span>
           </div>
         </div>
 
+        {/* Right: Functional FormSubmit AJAX Form */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={VIEWPORT}
-          transition={{ duration: 0.8, ease: EASE.expo }}
+          transition={{ duration: 0.7, ease: EASE.expo }}
           className="lg:col-span-7"
         >
-          <div className="glass-panel flex h-full flex-col justify-center rounded-[2rem] p-6 md:p-8">
+          <div className="glass-card flex h-full flex-col justify-center rounded-3xl border border-border-subtle p-6 md:p-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full text-2xl text-white" style={{ background: 'var(--rift-gradient)' }}>
-                  {'✓'}
+                <div
+                  className="flex h-14 w-14 items-center justify-center rounded-full text-white text-xl shadow-subtle"
+                  style={{ background: 'var(--brand-gradient)' }}
+                >
+                  <Check className="h-6 w-6" />
                 </div>
+
                 {activationRequired ? (
-                  <>
-                    <h4 className="text-lg font-semibold text-ink">Activation Required!</h4>
-                    <p className="max-w-xs text-xs leading-relaxed text-ink-mute">
-                      FormSubmit has sent an activation email to{' '}
-                      <strong className="text-ink">vermakumaranurag@gmail.com</strong>. Please check
-                      your inbox (including spam) and click the{' '}
-                      <strong className="text-ink">Activate Form</strong> link to start receiving
-                      messages.
+                  <div className="space-y-2 max-w-sm">
+                    <h4 className="text-lg font-bold text-text-primary">Form Activation Notice</h4>
+                    <p className="text-xs leading-relaxed text-text-muted">
+                      FormSubmit requires an initial activation. An email was dispatched to{' '}
+                      <strong className="text-text-primary">vermakumaranurag@gmail.com</strong>.
+                      Please activate the form endpoint.
                     </p>
                     <button
                       type="button"
@@ -166,60 +155,66 @@ export default function Contact() {
                         setSubmitted(false);
                         setActivationRequired(false);
                       }}
-                      className="mt-2 rounded-lg glass-card px-4 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-white/80"
+                      className="mt-3 rounded-xl border border-border-strong bg-surface px-4 py-2 font-mono text-xs text-text-primary hover:bg-surface-hover cursor-pointer"
                     >
-                      Okay, got it
+                      Reset Form
                     </button>
-                  </>
+                  </div>
                 ) : (
-                  <>
-                    <h4 className="text-lg font-semibold text-ink">Message Transmitted!</h4>
-                    <p className="max-w-xs text-xs leading-relaxed text-ink-mute">
-                      Thank you! Anurag will review your message and reach out shortly.
+                  <div className="space-y-1 max-w-sm">
+                    <h4 className="text-lg font-bold text-text-primary">Message Transmitted!</h4>
+                    <p className="text-xs leading-relaxed text-text-muted">
+                      Thank you for reaching out. Anurag will review your message and reply promptly.
                     </p>
-                  </>
+                  </div>
                 )}
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-ink-soft">Name</label>
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <div className="space-y-1.5">
+                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                    Your Name
+                  </label>
                   <input
                     type="text"
                     required
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    placeholder="e.g. Elon Musk"
+                    placeholder="e.g. Alex Rivera"
                     className={FIELD_CLASS}
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-ink-soft">Email Address</label>
+                <div className="space-y-1.5">
+                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                    Email Address
+                  </label>
                   <input
                     type="email"
                     required
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    placeholder="name@company.com"
+                    placeholder="alex@company.com"
                     className={FIELD_CLASS}
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-ink-soft">Your Message</label>
+                <div className="space-y-1.5">
+                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                    Project / Collaboration Brief
+                  </label>
                   <textarea
                     required
-                    rows={5}
+                    rows={4}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Tell me about your product requirements..."
+                    placeholder="Tell me about your product requirements, internship role, or project..."
                     className={`${FIELD_CLASS} resize-none`}
                   />
                 </div>
 
                 {error && (
-                  <div className="rounded-xl border border-ink/10 bg-white/50 p-3 text-xs font-medium text-ink">
+                  <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-500">
                     {error}
                   </div>
                 )}
@@ -227,11 +222,11 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(99,102,241,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(99,102,241,0.4)] disabled:opacity-50"
-                  style={{ background: 'var(--rift-gradient)' }}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-subtle transition-all duration-200 hover:brightness-105 disabled:opacity-50 cursor-pointer"
+                  style={{ background: 'var(--brand-gradient)' }}
                 >
-                  <span>{isSubmitting ? 'Transmitting...' : 'Transmit Message'}</span>
-                  {!isSubmitting && <Send className="h-4 w-4" />}
+                  <span>{isSubmitting ? 'Transmitting Dispatch...' : 'Transmit Message'}</span>
+                  {!isSubmitting && <Send className="h-3.5 w-3.5" />}
                 </button>
               </form>
             )}
