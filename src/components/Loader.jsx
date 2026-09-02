@@ -1,113 +1,71 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import OpportunityXLogo from './ui/OpportunityXLogo';
 import { EASE } from '../lib/motion';
 
-/**
- * Bright premium intro. An aurora-washed white curtain with the brand mark,
- * name, and a real progress meter, then an eased upward reveal. Doubles as the
- * first moment of the experience. Hard-capped so it never traps the user.
- */
 export default function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      const t = setTimeout(() => {
-        setProgress(100);
-        onComplete();
-      }, 400);
-      return () => clearTimeout(t);
+      onComplete();
+      return;
     }
 
     let value = 0;
     const timer = setInterval(() => {
-      value += Math.random() * 13 + 6;
+      value += Math.random() * 20 + 10;
       setProgress(Math.min(value, 100));
       if (value >= 100) clearInterval(timer);
-    }, 130);
+    }, 100);
 
-    const done = setTimeout(onComplete, 2600);
+    const done = setTimeout(onComplete, 1600);
     return () => {
       clearInterval(timer);
       clearTimeout(done);
     };
   }, [onComplete]);
 
-  const words = ['ANURAG', 'VERMA'];
-
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ y: '-100%', transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-paper"
+      exit={{ opacity: 0, y: -20, transition: { duration: 0.5, ease: EASE.expo } }}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-canvas text-text-primary"
     >
-      <div className="aurora-blob blob-violet w-[560px] h-[560px] -top-24 -left-24 animate-blob" />
-      <div
-        className="aurora-blob blob-cyan w-[520px] h-[520px] -bottom-24 -right-16 animate-blob"
-        style={{ animationDelay: '-7s' }}
-      />
-
       <motion.div
-        initial={{ scale: 0.6, opacity: 0, rotate: -8 }}
-        animate={{ scale: 1, opacity: 1, rotate: 0 }}
-        transition={{ duration: 1.1, ease: EASE.expo }}
-        className="relative mb-10"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.6, ease: EASE.expo }}
+        className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border-strong bg-surface p-2 shadow-subtle mb-6 overflow-hidden"
       >
-        <div className="absolute -inset-8 rounded-full bg-aurora-violet/15 blur-2xl" />
-        <svg
-          className="relative h-20 w-20"
-          viewBox="0 0 100 100"
-          fill="none"
-          stroke="url(#loaderGrad)"
-          strokeWidth="5"
-        >
-          <defs>
-            <linearGradient id="loaderGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#6366F1" />
-              <stop offset="50%" stopColor="#8A7CFF" />
-              <stop offset="100%" stopColor="#5FD0E6" />
-            </linearGradient>
-          </defs>
-          <polygon points="50,15 85,35 85,75 50,95 15,75 15,35" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M35,65 L50,30 L65,65" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M40,50 L60,50" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <OpportunityXLogo variant="icon" className="h-full w-full" alt="OpportunityX" />
       </motion.div>
 
-      <div className="flex gap-3 md:gap-4 overflow-hidden" aria-label="Anurag Verma">
-        {words.map((word, wi) => (
-          <div key={wi} className="flex overflow-hidden">
-            {word.split('').map((char, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: '110%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.8, ease: EASE.expo, delay: 0.15 + (wi * 6 + i) * 0.04 }}
-                className="text-2xl md:text-4xl font-semibold tracking-tightest"
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-        ))}
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="text-xl font-bold tracking-tight md:text-2xl font-mono uppercase"
+      >
+        ANURAG VERMA
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="mt-8 w-56 md:w-72"
+        transition={{ delay: 0.2 }}
+        className="mt-6 w-48 md:w-60"
       >
-        <div className="mb-2 flex items-center justify-between font-mono text-[11px] tracking-widest text-ink-mute">
-          <span className="uppercase">Loading</span>
-          <span>{String(Math.round(progress)).padStart(3, '0')}</span>
+        <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-text-muted">
+          <span>Booting</span>
+          <span>{String(Math.round(progress)).padStart(3, '0')}%</span>
         </div>
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-ink/[0.06]">
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-border-subtle">
           <motion.div
             className="h-full rounded-full"
-            style={{ width: `${progress}%`, background: 'var(--rift-gradient)' }}
-            transition={{ duration: 0.12 }}
+            style={{ width: `${progress}%`, background: 'var(--brand-gradient)' }}
+            transition={{ duration: 0.1 }}
           />
         </div>
       </motion.div>
