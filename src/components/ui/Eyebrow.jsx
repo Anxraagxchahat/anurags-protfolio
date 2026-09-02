@@ -1,10 +1,6 @@
 import { motion } from 'framer-motion';
 import { EASE } from '../../lib/motion';
 
-/**
- * Section eyebrow — a small mono label with an aurora dot. Sets the "chapter"
- * tone above each section splash heading.
- */
 export default function Eyebrow({ children, className = '', animate = true }) {
   const Comp = animate ? motion.span : 'span';
   const motionProps = animate
@@ -18,12 +14,18 @@ export default function Eyebrow({ children, className = '', animate = true }) {
 
   return (
     <Comp
-      className={`inline-flex items-center gap-2.5 rounded-full glass-card px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft ${className}`}
+      className={`inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-surface px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary ${className}`}
       {...motionProps}
     >
       <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-aurora-violet opacity-60 animate-ping" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-gradient-to-br from-aurora-violet to-aurora-blue" />
+        <span
+          className="absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping"
+          style={{ backgroundColor: 'var(--color-accent-brand)' }}
+        />
+        <span
+          className="relative inline-flex h-2 w-2 rounded-full"
+          style={{ backgroundColor: 'var(--color-accent-brand)' }}
+        />
       </span>
       {children}
     </Comp>

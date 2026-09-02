@@ -1,13 +1,6 @@
 import { motion } from 'framer-motion';
 import { useMagnetic } from '../../lib/useMagnetic';
 
-/**
- * Magnetic button / link. Renders an <a> when `href` is set, otherwise a
- * <button>. Two visual variants:
- *   - primary   → aurora-gradient fill with a shine sweep
- *   - secondary → liquid glass with an aurora hairline on hover
- * Magnetism is disabled on touch / reduced motion via `disabled`.
- */
 export default function MagneticButton({
   children,
   href,
@@ -17,16 +10,18 @@ export default function MagneticButton({
   icon = null,
   ...rest
 }) {
-  const magnet = useMagnetic({ strength: 0.4, disabled });
+  const magnet = useMagnetic({ strength: 0.35, disabled });
 
   const base =
-    'group relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-violet/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+    'group relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-250 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas cursor-pointer select-none';
 
   const variants = {
     primary:
-      'text-white shadow-[0_10px_40px_rgba(99,102,241,0.30)] hover:shadow-[0_16px_50px_rgba(99,102,241,0.42)]',
+      'text-white shadow-subtle hover:shadow-elevated hover:brightness-105 active:scale-[0.98]',
     secondary:
-      'glass-card text-ink hover:text-ink neon-border',
+      'border border-border-subtle bg-surface text-text-primary hover:bg-surface-hover hover:border-border-strong active:scale-[0.98]',
+    outline:
+      'border border-border-strong text-text-secondary hover:text-text-primary hover:border-text-primary active:scale-[0.98]',
   };
 
   const content = (
@@ -35,29 +30,29 @@ export default function MagneticButton({
         <>
           <span
             className="absolute inset-0 rounded-full"
-            style={{ background: 'var(--rift-gradient)', backgroundSize: '200% 100%' }}
+            style={{ background: 'var(--brand-gradient)' }}
           />
           <span className="absolute inset-0 rounded-full overflow-hidden">
-            <span className="absolute inset-y-0 -left-1/2 w-1/2 bg-white/30 blur-md -skew-x-12 -translate-x-full transition-transform duration-700 group-hover:translate-x-[300%]" />
+            <span className="absolute inset-y-0 -left-1/2 w-1/2 bg-white/20 blur-sm -skew-x-12 -translate-x-full transition-transform duration-700 group-hover:translate-x-[300%]" />
           </span>
         </>
       )}
-      <span className="relative flex items-center gap-2">
+      <span className="relative z-10 flex items-center gap-2 font-medium">
         {children}
         {icon}
       </span>
     </>
   );
 
-  const cls = `${base} ${variants[variant]} ${className}`;
+  const cls = `${base} ${variants[variant] || variants.primary} ${className}`;
 
   if (href) {
     return (
       <motion.a
         href={href}
         className={cls}
-        style={magnet.style}
-        {...magnet.bind}
+        style={disabled ? undefined : magnet.style}
+        {...(disabled ? {} : magnet.bind)}
         {...rest}
       >
         {content}
@@ -66,7 +61,13 @@ export default function MagneticButton({
   }
 
   return (
-    <motion.button type="button" className={cls} style={magnet.style} {...magnet.bind} {...rest}>
+    <motion.button
+      type="button"
+      className={cls}
+      style={disabled ? undefined : magnet.style}
+      {...(disabled ? {} : magnet.bind)}
+      {...rest}
+    >
       {content}
     </motion.button>
   );
