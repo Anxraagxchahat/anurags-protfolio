@@ -11,17 +11,17 @@ function MilestoneNode({ item, index }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: 0.6, ease: EASE.expo, delay: (index % 3) * 0.05 }}
-      className="relative flex gap-6 pb-12 last:pb-0"
+      className="relative flex gap-3 sm:gap-6 pb-10 sm:pb-12 last:pb-0"
     >
       {/* Node Dot / Icon */}
       <div className="relative z-10 flex-shrink-0">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-border-strong bg-surface shadow-subtle">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-accent-brand)' }} />
+        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border-strong bg-surface shadow-subtle">
+          <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full" style={{ backgroundColor: 'var(--color-accent-brand)' }} />
         </div>
       </div>
 
       {/* Card Body */}
-      <div className="glass-card -mt-1 flex-1 rounded-2xl border border-border-subtle p-6 transition-all duration-200 hover:border-border-strong hover:shadow-elevated">
+      <div className="glass-card -mt-1 flex-1 rounded-2xl border border-border-subtle p-4 sm:p-6 transition-all duration-200 hover:border-border-strong hover:shadow-elevated">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
           <span className="font-mono text-xs font-bold text-text-primary">
             {item.year}
@@ -31,9 +31,9 @@ function MilestoneNode({ item, index }) {
           </span>
         </div>
 
-        <h4 className="mt-3 text-base font-bold tracking-tight text-text-primary">
+        <h3 className="mt-3 text-base font-bold tracking-tight text-text-primary">
           {item.title}
-        </h4>
+        </h3>
 
         <p className="mt-2 text-xs leading-relaxed text-text-secondary">
           {item.desc}

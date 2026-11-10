@@ -25,7 +25,7 @@ function BrandMark() {
       <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-surface p-1 transition-all duration-300 group-hover:border-border-strong group-hover:scale-105 overflow-hidden">
         <OpportunityXLogo variant="icon" className="h-5 w-5" alt="OpportunityX" />
       </div>
-      <span className="text-sm font-bold uppercase tracking-[0.14em]">
+      <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">
         Anurag<span className="text-text-muted">.Verma</span>
       </span>
     </a>
@@ -37,7 +37,7 @@ function ThemeSwitcher() {
 
   return (
     <div
-      className="flex items-center rounded-full border border-border-subtle bg-surface p-1 shadow-subtle"
+      className="flex items-center rounded-full border border-border-subtle bg-surface p-0.5 sm:p-1 shadow-subtle"
       role="radiogroup"
       aria-label="Theme selector"
     >
@@ -47,13 +47,13 @@ function ThemeSwitcher() {
         aria-checked={theme === THEMES.DARK}
         onClick={() => setTheme(THEMES.DARK)}
         title="Dark Mode (Deep Black & OpportunityX Orange)"
-        className={`relative flex h-7 w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
+        className={`relative flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
           theme === THEMES.DARK
             ? 'bg-surface-elevated text-text-primary shadow-sm'
             : 'text-text-muted hover:text-text-primary'
         }`}
       >
-        <Moon className="h-3.5 w-3.5" />
+        <Moon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
         <span className="sr-only">Dark Mode</span>
       </button>
 
@@ -63,13 +63,13 @@ function ThemeSwitcher() {
         aria-checked={theme === THEMES.LIGHT}
         onClick={() => setTheme(THEMES.LIGHT)}
         title="Light Mode (Clean Surface & OpportunityX Orange)"
-        className={`relative flex h-7 w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
+        className={`relative flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
           theme === THEMES.LIGHT
             ? 'bg-surface-elevated text-text-primary shadow-sm'
             : 'text-text-muted hover:text-text-primary'
         }`}
       >
-        <Sun className="h-3.5 w-3.5" />
+        <Sun className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
         <span className="sr-only">Light Mode</span>
       </button>
 
@@ -79,13 +79,13 @@ function ThemeSwitcher() {
         aria-checked={theme === THEMES.MONOCHROMATIC}
         onClick={() => setTheme(THEMES.MONOCHROMATIC)}
         title="Monochromatic Mode (Strict Grayscale & Zero Orange)"
-        className={`relative flex h-7 w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
+        className={`relative flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
           theme === THEMES.MONOCHROMATIC
             ? 'bg-surface-elevated text-text-primary shadow-sm'
             : 'text-text-muted hover:text-text-primary'
         }`}
       >
-        <Contrast className="h-3.5 w-3.5" />
+        <Contrast className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
         <span className="sr-only">Monochromatic Mode</span>
       </button>
     </div>
@@ -98,7 +98,9 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false;
+
+    const updateActiveSection = () => {
       setScrolled(window.scrollY > 25);
       const pos = window.scrollY + 140;
 
@@ -108,11 +110,24 @@ export default function Navbar() {
           setActive(link.id);
         }
       }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveSection);
+        ticking = true;
+      }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    // Defer initial run until after DOM paint to avoid forced reflow
+    const rafId = window.requestAnimationFrame(updateActiveSection);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -122,7 +137,7 @@ export default function Navbar() {
           initial={{ y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, ease: EASE.expo }}
-          className={`flex w-full max-w-5xl items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 ${
+          className={`flex w-full max-w-5xl items-center justify-between rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 transition-all duration-300 ${
             scrolled
               ? 'glass-panel shadow-glass'
               : 'border border-border-subtle/40 bg-surface/50 backdrop-blur-md'
@@ -153,7 +168,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <ThemeSwitcher />
 
             <a

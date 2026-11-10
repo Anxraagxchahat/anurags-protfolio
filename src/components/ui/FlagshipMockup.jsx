@@ -17,6 +17,7 @@ export default function FlagshipMockup({ project, onOpenModal }) {
   const isCore = project.id === 'opportunityx';
   const isResume = project.id === 'opportunityx-resume';
   const isVerify = project.id === 'opportunityx-verification';
+  const isSkeddo = project.id === 'skeddo';
 
   return (
     <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-border-strong bg-canvas shadow-elevated transition-all duration-300 hover:border-text-primary/20">
@@ -398,8 +399,86 @@ export default function FlagshipMockup({ project, onOpenModal }) {
           </div>
         )}
 
+        {/* =======================================================
+            5. SKEDDO: Student Attendance & Timetable Dashboard Mockup
+        ======================================================== */}
+        {isSkeddo && (
+          <div className="flex flex-1 flex-col gap-3">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-border-subtle pb-2.5">
+              <div className="flex items-center gap-2">
+                <img
+                  src="/brand/masters/master-logo-dark.png"
+                  alt="Skeddo Attendance Dashboard"
+                  width="20"
+                  height="20"
+                  className="h-5 w-5 object-contain"
+                  loading="lazy"
+                />
+                <span className="font-mono text-xs font-bold text-text-primary">
+                  Skeddo Attendance Dashboard
+                </span>
+              </div>
+              <span className="flex items-center gap-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[9px] font-bold text-cyan-500">
+                <CheckCircle2 className="h-2.5 w-2.5" />
+                <span>88% SAFE</span>
+              </span>
+            </div>
+
+            {/* Split Screen Metrics */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1 items-stretch">
+              {/* Attendance Margin Meter */}
+              <div className="sm:col-span-5 flex flex-col justify-between rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-3">
+                <div>
+                  <div className="font-mono text-[9px] uppercase tracking-wider text-text-muted">
+                    Overall Margin
+                  </div>
+                  <div className="flex items-baseline gap-1 mt-0.5">
+                    <span className="text-2xl font-bold text-cyan-500">88.4%</span>
+                    <span className="font-mono text-[10px] text-text-muted">(&gt; 75% req)</span>
+                  </div>
+                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-border-subtle">
+                    <div className="h-full w-[88.4%] bg-cyan-500 rounded-full" />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 pt-2 border-t border-border-subtle/60 font-mono text-[9px]">
+                  <div className="flex items-center justify-between text-text-secondary">
+                    <span>Safe Bunks Remaining:</span>
+                    <span className="font-bold text-emerald-500">+4 lectures</span>
+                  </div>
+                  <div className="flex items-center justify-between text-text-secondary">
+                    <span>Target Policy:</span>
+                    <span className="font-bold text-text-primary">75% Mandatory</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subject Breakdown List */}
+              <div className="sm:col-span-7 flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-2.5 space-y-1.5">
+                <div className="font-mono text-[8px] font-bold uppercase tracking-wider text-text-muted border-b border-border-subtle/50 pb-1 flex items-center justify-between">
+                  <span>Course</span>
+                  <span>Attendance</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] font-mono">
+                  <span className="text-text-primary truncate max-w-[110px]">Data Science &amp; AI</span>
+                  <span className="text-emerald-500 font-bold">92% (Safe)</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] font-mono">
+                  <span className="text-text-primary truncate max-w-[110px]">FastAPI Architecture</span>
+                  <span className="text-cyan-500 font-bold">89% (Safe)</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] font-mono">
+                  <span className="text-text-primary truncate max-w-[110px]">Computer Networks</span>
+                  <span className="text-amber-500 font-bold">81% (Careful)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Fallback for non-OpportunityX flagship if any */}
-        {!isRadar && !isCore && !isResume && !isVerify && (
+        {!isRadar && !isCore && !isResume && !isVerify && !isSkeddo && (
           <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border-subtle bg-surface p-2 shadow-subtle">
               <Layers className="h-8 w-8" style={{ color: 'var(--color-accent-brand)' }} />

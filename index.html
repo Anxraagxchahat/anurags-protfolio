@@ -3,35 +3,125 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
 
-  <!-- Preconnect & Fonts -->
+  <!-- Pre-hydration Theme Script to eliminate Flash of Unstyled Theme & CLS -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ox_portfolio_theme');
+        var theme = (saved === 'dark' || saved === 'monochromatic' || saved === 'light') ? saved : 'light';
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          root.classList.add('dark');
+          root.classList.remove('theme-monochrome');
+        } else if (theme === 'monochromatic') {
+          root.classList.remove('dark');
+          root.classList.add('theme-monochrome');
+        } else {
+          root.classList.remove('dark', 'theme-monochrome');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Canonical & Favicon Infrastructure -->
+  <link rel="canonical" href="https://opportunityx.co.in/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="/brand/favicon/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/brand/pwa/apple-touch-icon.png" />
+
+  <!-- Performance Preconnect & Optimized Font Loading (Zero Render Blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" />
+  </noscript>
 
-  <!-- SEO Meta Tags -->
-  <title>Anurag Verma | Founder @ OpportunityX · Full Stack & AI/ML Engineer</title>
-  <meta name="description"
-    content="Personal portfolio of Anurag Verma, founder of OpportunityX, BCA Data Science & AI student, and full stack developer engineering intelligent web systems." />
+  <!-- Preload Hero Portrait WebP (Instant LCP Discovery) -->
+  <link rel="preload" as="image" href="/anurag.webp" fetchpriority="high" type="image/webp" />
+
+  <!-- 1. Exact Title & Semantic Meta Descriptions -->
+  <title>Anurag Verma | Founder of OpportunityX &amp; Skeddo</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Anurag Verma, Software Architect and Founder of OpportunityX &amp; Skeddo. Engineering open-source and student-first productivity tools, high-performance web systems, real-time microservices, and AI architectures."
+  />
   <meta name="author" content="Anurag Verma" />
-  <meta name="keywords"
-    content="Anurag Verma, OpportunityX, Student Founder, AI, ML, React Developer, Full Stack Engineer, FastAPI, Python, OpportunityX Resume, OpportunityX Verification" />
+  <meta
+    name="keywords"
+    content="Anurag Verma, OpportunityX, Skeddo, Software Architect, Student Founder, Full-Stack Developer, AI, Python, FastAPI, React, Open Source Productivity Tools, OpportunityX Radar, OpportunityX Resume, Skeddo Attendance Dashboard"
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Anurag Verma | Founder @ OpportunityX · Full Stack & AI/ML Engineer" />
-  <meta property="og:description"
-    content="Personal portfolio of Anurag Verma, founder of OpportunityX, BCA Data Science & AI student, and product builder." />
-  <meta property="og:image" content="/anurag.jpg" />
+  <!-- 2. Open Graph / Social Sharing (LinkedIn, Facebook, Discord) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Anurag Verma Portfolio" />
+  <meta property="og:title" content="Anurag Verma | Founder of OpportunityX &amp; Skeddo" />
+  <meta
+    property="og:description"
+    content="Software Architect &amp; Founder building open-source and student-first productivity tools (OpportunityX, Skeddo). Scalable backends, AI workflows, and reactive frontend architectures."
+  />
+  <meta property="og:url" content="https://opportunityx.co.in/" />
+  <meta property="og:image" content="https://opportunityx.co.in/anurag.jpg" />
+  <meta property="og:image:secure_url" content="https://opportunityx.co.in/anurag.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Anurag Verma Software Engineer" />
+  <meta property="profile:first_name" content="Anurag" />
+  <meta property="profile:last_name" content="Verma" />
+  <meta property="profile:username" content="anxraag" />
 
-  <!-- Twitter Card -->
+  <!-- 3. Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Anurag Verma | Founder @ OpportunityX · Full Stack & AI/ML Engineer" />
-  <meta name="twitter:description"
-    content="Personal portfolio of Anurag Verma, founder of OpportunityX, BCA Data Science & AI student, and product builder." />
-  <meta name="twitter:image" content="/anurag.jpg" />
+  <meta name="twitter:site" content="@TheOpportunityX" />
+  <meta name="twitter:creator" content="@TheOpportunityX" />
+  <meta name="twitter:title" content="Anurag Verma | Founder of OpportunityX &amp; Skeddo" />
+  <meta
+    name="twitter:description"
+    content="Software Architect &amp; Founder building open-source and student-first productivity tools (OpportunityX, Skeddo). Scalable backends, AI workflows, and reactive frontend architectures."
+  />
+  <meta name="twitter:image" content="https://opportunityx.co.in/anurag.jpg" />
+  <meta name="twitter:image:alt" content="Anurag Verma Software Engineer" />
+
+  <!-- 4. Structural JSON-LD Schema (Person & Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anurag Verma",
+    "alternateName": "anxraag",
+    "jobTitle": "Software Architect & Founder",
+    "url": "https://opportunityx.co.in",
+    "image": "https://opportunityx.co.in/avatar.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/anxraag/",
+      "https://github.com/Anxraagxchahat",
+      "https://x.com/TheOpportunityX"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "OpportunityX",
+      "url": "https://opportunityx.co.in",
+      "logo": "https://opportunityx.co.in"
+    },
+    "knowsAbout": [
+      "Software Architecture",
+      "Full-Stack Development",
+      "Data Science",
+      "Artificial Intelligence",
+      "Python",
+      "FastAPI",
+      "React",
+      "Automation Systems"
+    ],
+    "publishingPrinciples": "https://opportunityx.co.in"
+  }
+  </script>
 </head>
 
 <body class="antialiased selection:bg-accent-subtle selection:text-accent-brand">

@@ -172,6 +172,44 @@ export const projects = [
     metrics: 'Production verification portal live at verify.opportunityx.co.in',
   },
   {
+    id: 'skeddo',
+    name: 'Skeddo',
+    slug: 'skeddo',
+    tagline: 'Student-First Intelligent Timetable & Attendance Productivity OS',
+    category: 'Student Productivity OS',
+    tier: 'standard',
+    status: 'LIVE',
+    ecosystem: 'Open Source Productivity',
+    order: 5,
+    featured: true,
+    accentColor: '#06B6D4',
+    logo: '/brand/masters/master-logo-dark.png',
+    mockupUrl: 'skeddo.app',
+    liveUrl: 'https://skeddo.app',
+    githubUrl: 'https://github.com/Anxraagxchahat/skeddo',
+    description:
+      'An open-source, student-first attendance tracking and timetable optimization engine engineered to eliminate academic attendance anxiety with predictive bunk calculations and instant schedule analytics.',
+    longDescription:
+      'Skeddo was engineered to give university students autonomy over their academic attendance and scheduling. Featuring the Skeddo Attendance Dashboard with real-time percentage indicators, margin calculators (classes you can safely cut or must attend), automated timetable synchronization, and offline-first persistence.',
+    problem:
+      'University attendance policies are notoriously rigid, yet campus portals have cumbersome, slow, or broken interfaces that fail to calculate minimum attendance thresholds and safe margins.',
+    solution:
+      'A sleek, high-craft mobile-responsive web application providing instant attendance analytics, schedule reminders, and predictive safe-bunk heuristics with 100% offline-first reliability.',
+    challenges: [
+      'Engineering high-craft spring animations and zero-jank gestures across mobile WebViews and touch screens.',
+      'Developing offline-first persistence and conflict-free timetable state synchronization.',
+      'Designing an intuitive mathematical margin model that accurately computes safe-cut limits across varying credit weights.',
+    ],
+    features: [
+      'Skeddo Attendance Dashboard: Live percentage meter and safe-bunk threshold predictor',
+      'Interactive Timetable Grid: Weekly schedule matrix with dynamic current-class highlights',
+      'Offline-First Engine: Instant local caching with automatic background sync',
+      'Open-Source Student Architecture: 100% private with zero telemetry leakage',
+    ],
+    technologies: ['React 19', 'FastAPI', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Capacitor'],
+    metrics: 'Active open-source student productivity OS in production',
+  },
+  {
     id: 'dealiq',
     name: 'DealIQ Deals Intelligence Engine',
     slug: 'dealiq',

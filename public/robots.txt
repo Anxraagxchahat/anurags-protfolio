@@ -1,0 +1,7 @@
+# User-agent rules for Anurag Verma Portfolio
+User-agent: *
+Allow: /
+
+# Host & Sitemap specifications
+Sitemap: https://opportunityx.co.in/sitemap.xml
+Host: https://opportunityx.co.in

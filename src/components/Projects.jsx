@@ -15,7 +15,7 @@ function FlagshipCard({ project, onOpenModal }) {
   return (
     <motion.div
       variants={fadeUp}
-      className="glass-card group relative overflow-hidden rounded-3xl border border-border-subtle p-7 lg:p-9 transition-all duration-300 hover:border-border-strong hover:shadow-elevated"
+      className="glass-card group relative overflow-hidden rounded-3xl border border-border-subtle p-5 sm:p-7 lg:p-9 transition-all duration-300 hover:border-border-strong hover:shadow-elevated"
     >
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Info Column */}
@@ -36,9 +36,9 @@ function FlagshipCard({ project, onOpenModal }) {
                   <OpportunityXLogo variant="icon" className="h-full w-full" alt={project.name} />
                 </div>
               )}
-              <h3 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl md:text-4xl">
+              <h4 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl md:text-4xl">
                 {project.name}
-              </h3>
+              </h4>
             </div>
 
             <p className="font-mono text-xs text-text-secondary">{project.tagline}</p>
@@ -120,7 +120,7 @@ function StandardProjectCard({ project, onOpenModal }) {
   return (
     <motion.div
       variants={fadeUp}
-      className="glass-card flex flex-col justify-between rounded-3xl border border-border-subtle p-6 transition-all duration-300 hover:border-border-strong hover:shadow-elevated"
+      className="glass-card flex flex-col justify-between rounded-3xl border border-border-subtle p-5 sm:p-6 transition-all duration-300 hover:border-border-strong hover:shadow-elevated"
     >
       <div className="space-y-4">
         {/* Header Badges */}

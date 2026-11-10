@@ -23,7 +23,7 @@ export default function SectionShell({
   return (
     <section
       id={id}
-      className={`relative overflow-hidden px-6 py-24 md:py-32 ${className}`}
+      className={`relative overflow-hidden px-4 sm:px-6 py-20 sm:py-24 md:py-32 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl">
         <motion.div

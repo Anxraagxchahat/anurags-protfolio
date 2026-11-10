@@ -55,7 +55,7 @@ export default function About() {
           transition={{ duration: 0.7 }}
           className="flex flex-col gap-6 lg:col-span-6"
         >
-          <div className="glass-card rounded-3xl p-8 md:p-10 border border-border-subtle">
+          <div className="glass-card rounded-3xl p-6 sm:p-8 md:p-10 border border-border-subtle">
             <h3 className="text-2xl font-bold tracking-tight text-text-primary md:text-3xl leading-snug">
               Bypassing the tutorial loop to build real-world software.
             </h3>
@@ -112,15 +112,15 @@ export default function About() {
             <motion.div
               key={title}
               variants={fadeUp}
-              className="glass-card group flex flex-col justify-between rounded-2xl p-6 border border-border-subtle hover:border-border-strong"
+              className="glass-card group flex flex-col justify-between rounded-2xl p-5 sm:p-6 border border-border-subtle hover:border-border-strong"
             >
               <div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-surface mb-4">
                   <Icon className="h-5 w-5" style={{ color: 'var(--color-accent-brand)' }} />
                 </div>
-                <h4 className="text-base font-semibold text-text-primary tracking-tight">
+                <h3 className="text-base font-semibold text-text-primary tracking-tight">
                   {title}
-                </h4>
+                </h3>
                 <p className="mt-2 text-xs leading-relaxed text-text-secondary">
                   {description}
                 </p>

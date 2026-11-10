@@ -31,22 +31,22 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-16 pt-32 md:pt-36"
+      className="relative flex min-h-[100svh] items-center overflow-hidden px-4 sm:px-6 pb-16 pt-28 sm:pt-32 md:pt-36"
     >
       <div className="absolute inset-0 grid-bg-overlay opacity-40 pointer-events-none" />
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8"
+        className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8"
       >
         {/* Left: Product Builder Positioning */}
         <motion.div
           variants={staggerContainer(0.1, 0.2)}
           initial="hidden"
           animate="show"
-          className="flex flex-col items-start gap-6 text-left lg:col-span-7"
+          className="flex flex-col items-start gap-5 sm:gap-6 text-left lg:col-span-7"
         >
-          <motion.div variants={fadeUpBlur} className="flex flex-wrap items-center gap-3">
+          <motion.div variants={fadeUpBlur} className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <Eyebrow animate={false}>{siteConfig.role}</Eyebrow>
             <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-1 font-mono text-[11px] text-text-secondary">
               <span
@@ -59,7 +59,7 @@ export default function Hero() {
 
           <motion.h1
             variants={fadeUpBlur}
-            className="text-5xl font-bold leading-[0.95] tracking-tightest sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+            className="text-4xl xs:text-5xl font-bold leading-[0.95] tracking-tightest sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
           >
             <span className="block text-text-primary">ANURAG</span>
             <span className="block" style={{ color: 'var(--color-accent-brand)' }}>
@@ -68,13 +68,14 @@ export default function Hero() {
           </motion.h1>
 
           <motion.div variants={fadeUpBlur} className="max-w-xl space-y-3">
-            <div className="font-mono text-sm font-semibold tracking-wider text-text-muted uppercase">
+            <div className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-text-muted uppercase">
               {siteConfig.motto}
             </div>
-            <p className="text-base font-normal leading-relaxed text-text-secondary md:text-lg">
+            <p className="text-sm sm:text-base font-normal leading-relaxed text-text-secondary md:text-lg">
               BCA Data Science &amp; AI student engineering high-performance web applications,
-              real-time microservices, and student career accelerators. Currently scaling the{' '}
-              <strong className="font-semibold text-text-primary">OpportunityX</strong> ecosystem.
+              real-time microservices, and student career accelerators. Currently scaling{' '}
+              <strong className="font-semibold text-text-primary">OpportunityX</strong> and{' '}
+              <strong className="font-semibold text-text-primary">Skeddo</strong>.
             </p>
           </motion.div>
 
@@ -163,7 +164,7 @@ export default function Hero() {
           <motion.div
             animate={reducedMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            className="group relative aspect-[3/4] w-[280px] sm:w-[320px] md:w-[340px]"
+            className="group relative aspect-[3/4] w-[260px] xs:w-[280px] sm:w-[320px] md:w-[340px] max-w-full"
           >
             <div className="glass-panel relative h-full w-full rounded-3xl p-3 shadow-glass-xl border border-border-subtle">
               {/* Badge Overlay */}
@@ -173,21 +174,26 @@ export default function Hero() {
               </div>
 
               <div className="relative h-full w-full overflow-hidden rounded-2xl bg-surface">
-                <img
-                  src="/anurag.jpg"
-                  alt="Anurag Verma - Founder @ OpportunityX"
-                  width="340"
-                  height="450"
-                  loading="eager"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                <picture className="h-full w-full">
+                  <source srcSet="/anurag.webp" type="image/webp" />
+                  <img
+                    src="/anurag.jpg"
+                    alt="Anurag Verma Software Engineer"
+                    width="400"
+                    height="400"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-x-3 bottom-3 flex flex-col rounded-xl border border-white/10 bg-black/50 p-3 backdrop-blur-md text-white">
                   <span className="text-xs font-bold uppercase tracking-wider">
                     Anurag Verma
                   </span>
                   <span className="text-[10px] text-zinc-300 font-mono">
-                    Founder @ OpportunityX
+                    Founder of OpportunityX &amp; Skeddo
                   </span>
                 </div>
               </div>

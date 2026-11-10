@@ -166,13 +166,16 @@ export default function ProjectModal({ project, onClose }) {
                 <OpportunityXLogo
                   variant="icon"
                   className="h-full w-full object-contain"
-                  alt={project.name}
+                  alt={`${project.name} - OpportunityX Ecosystem`}
                 />
               ) : project.logo ? (
                 <img
                   src={typeof project.logo === 'object' ? (isLightMode ? project.logo.light : project.logo.dark) : project.logo}
-                  alt={project.name}
+                  alt={project.id === 'skeddo' ? 'Skeddo Attendance Dashboard' : `${project.name} - Anurag Verma Software Engineer`}
+                  width="64"
+                  height="64"
                   className="h-full w-full object-contain"
+                  loading="lazy"
                 />
               ) : (
                 <Layers className="h-8 w-8" style={{ color: 'var(--color-accent-brand)' }} />

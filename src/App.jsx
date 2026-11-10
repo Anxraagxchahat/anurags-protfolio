@@ -1,21 +1,22 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState, lazy, Suspense } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { useSmoothScroll } from './lib/useSmoothScroll';
-import { EASE } from './lib/motion';
 import AuroraBackground from './components/ui/AuroraBackground';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Exploring from './components/Exploring';
-import Journey from './components/Journey';
-import Contact from './components/Contact';
-import BuyMeCoffee from './components/BuyMeCoffee';
-import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
+
+// Lazy-load below-the-fold modules to minimize initial bundle & main-thread execution
+const About = lazy(() => import('./components/About'));
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Exploring = lazy(() => import('./components/Exploring'));
+const Journey = lazy(() => import('./components/Journey'));
+const Contact = lazy(() => import('./components/Contact'));
+const BuyMeCoffee = lazy(() => import('./components/BuyMeCoffee'));
+const Footer = lazy(() => import('./components/Footer'));
 
 function PortfolioApp() {
   const [loading, setLoading] = useState(true);
@@ -28,23 +29,19 @@ function PortfolioApp() {
       {/* Background Ambience */}
       <AuroraBackground />
 
-      {/* Intro Loader */}
-      <AnimatePresence mode="wait">
+      {/* Intro Loader overlay — does not unmount hero so DOM & LCP are immediate */}
+      <AnimatePresence>
         {loading && <Loader key="loader" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      {!loading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, ease: EASE.expo }}
-          className="relative flex min-h-screen flex-col"
-        >
-          <CustomCursor />
-          <Navbar />
+      <div className="relative flex min-h-screen flex-col">
+        <CustomCursor />
+        <Navbar />
 
-          <main className="relative z-10 flex w-full flex-col">
-            <Hero />
+        <main className="relative z-10 flex w-full flex-col">
+          <Hero />
+
+          <Suspense fallback={<div className="min-h-[120px]" />}>
             <About />
             <Skills />
             <Projects />
@@ -52,11 +49,13 @@ function PortfolioApp() {
             <Journey />
             <Contact />
             <BuyMeCoffee />
-          </main>
+          </Suspense>
+        </main>
 
+        <Suspense fallback={null}>
           <Footer />
-        </motion.div>
-      )}
+        </Suspense>
+      </div>
     </div>
   );
 }

@@ -7,20 +7,33 @@ export default function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const isBot =
+      typeof navigator !== 'undefined' &&
+      /bot|googlebot|crawler|spider|robot|crawling|lighthouse|chrome-lighthouse/i.test(navigator.userAgent);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
+    const alreadyShown = sessionStorage.getItem('ox_loader_shown');
+
+    if (reduced || isBot || alreadyShown) {
       onComplete();
       return;
     }
 
+    try {
+      sessionStorage.setItem('ox_loader_shown', '1');
+    } catch {
+      // Ignore in private/sandboxed modes
+    }
+
     let value = 0;
     const timer = setInterval(() => {
-      value += Math.random() * 20 + 10;
+      value += Math.random() * 30 + 20;
       setProgress(Math.min(value, 100));
       if (value >= 100) clearInterval(timer);
-    }, 100);
+    }, 60);
 
-    const done = setTimeout(onComplete, 1600);
+    const done = setTimeout(onComplete, 600);
     return () => {
       clearInterval(timer);
       clearTimeout(done);

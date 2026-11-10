@@ -62,7 +62,7 @@ export default function BuyMeCoffee() {
     : `upi://pay?pa=${CONFIG.upiId}&pn=${encodeURIComponent(CONFIG.name)}&cu=INR`;
 
   return (
-    <section className="relative pb-24 pt-6 px-4 overflow-hidden bg-transparent">
+    <section id="support" aria-label="Support the Builder" className="relative pb-24 pt-6 px-4 overflow-hidden bg-transparent">
       <div className="w-full max-w-4xl mx-auto z-10 relative">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -79,9 +79,9 @@ export default function BuyMeCoffee() {
                 <span>Support the Craft</span>
               </div>
 
-              <h3 className="text-2xl font-bold tracking-tight text-text-primary uppercase font-mono">
+              <h2 className="text-2xl font-bold tracking-tight text-text-primary uppercase font-mono">
                 Fuel the builds
-              </h3>
+              </h2>
 
               <p className="text-xs text-text-secondary font-medium leading-relaxed">
                 I build tools like <strong className="text-text-primary">OpportunityX</strong> to make opportunity discovery effortless for students. Contributions go directly into server hosting, database APIs, and domain infrastructure.
@@ -177,9 +177,9 @@ export default function BuyMeCoffee() {
                         </div>
 
                         <div className="space-y-1">
-                          <h4 className="text-base font-bold tracking-tight text-text-primary uppercase font-mono">
+                          <h3 className="text-base font-bold tracking-tight text-text-primary uppercase font-mono">
                             {selectedCoffee ? `Fuel: ${selectedCoffee.name}` : 'Support Anurag'}
-                          </h4>
+                          </h3>
                           <p className="text-xs text-text-muted font-mono">
                             {selectedCoffee
                               ? `Amount: ${selectedCoffee.price}`
@@ -191,7 +191,9 @@ export default function BuyMeCoffee() {
                         <div className="p-3 bg-black rounded-2xl border border-border-strong shadow-md flex items-center justify-center">
                           <img
                             src="/upi-qr.png"
-                            alt="OpportunityX UPI QR Code"
+                            alt="Anurag Verma Software Engineer UPI Support QR Code"
+                            width="192"
+                            height="192"
                             className="w-48 h-auto rounded-xl select-none object-contain no-mono-filter"
                             loading="lazy"
                           />

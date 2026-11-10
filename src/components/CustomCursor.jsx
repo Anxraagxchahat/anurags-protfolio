@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-export default function CustomCursor() {
-  const [enabled] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const isFine = window.matchMedia('(pointer: fine)').matches;
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return isFine && !isTouch && !isReduced && window.innerWidth >= 1024;
-  });
+function ActiveCursor() {
   const [hovered, setHovered] = useState(false);
 
   const mouseX = useMotionValue(-100);
@@ -23,8 +16,6 @@ export default function CustomCursor() {
   const ringY = useSpring(cursorY, ringConfig);
 
   useEffect(() => {
-    if (!enabled) return;
-
     const move = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -44,40 +35,58 @@ export default function CustomCursor() {
       setHovered(isInteractive);
     };
 
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseover', handleOver);
+    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('mouseover', handleOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', move);
       window.removeEventListener('mouseover', handleOver);
     };
-  }, [enabled, mouseX, mouseY]);
-
-  if (!enabled) return null;
+  }, [mouseX, mouseY]);
 
   return (
-    <>
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
+      {/* Precision center dot */}
       <motion.div
-        style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}
-        animate={{ scale: hovered ? 1.5 : 1 }}
-        transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-        className="pointer-events-none fixed left-0 top-0 z-[100000] h-2 w-2 rounded-full"
+        style={{ x: cursorX, y: cursorY }}
+        className="pointer-events-none fixed top-0 left-0 -ml-1 -mt-1 h-2 w-2 rounded-full"
+        animate={{ scale: hovered ? 0 : 1 }}
+        transition={{ duration: 0.15 }}
       >
         <span
-          className="block h-full w-full rounded-full shadow-sm"
+          className="block h-full w-full rounded-full"
           style={{ backgroundColor: 'var(--color-accent-brand)' }}
         />
       </motion.div>
 
+      {/* Lagging magnetic ring */}
       <motion.div
-        style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }}
+        style={{ x: ringX, y: ringY }}
+        className="pointer-events-none fixed top-0 left-0 -ml-4 -mt-4 h-8 w-8 rounded-full border"
         animate={{
-          scale: hovered ? 1.4 : 1,
-          opacity: hovered ? 0.8 : 0.4,
+          scale: hovered ? 1.5 : 1,
+          borderColor: hovered
+            ? 'var(--color-accent-brand)'
+            : 'var(--color-border-strong)',
+          backgroundColor: hovered
+            ? 'var(--color-accent-subtle)'
+            : 'transparent',
         }}
-        transition={{ type: 'spring', stiffness: 220, damping: 25 }}
-        className="pointer-events-none fixed left-0 top-0 z-[99999] h-7 w-7 rounded-full border border-border-strong"
+        transition={{ duration: 0.2 }}
       />
-    </>
+    </div>
   );
+}
+
+export default function CustomCursor() {
+  const [enabled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return isFine && !isTouch && !isReduced && window.innerWidth >= 1024;
+  });
+
+  if (!enabled) return null;
+  return <ActiveCursor />;
 }
