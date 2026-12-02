@@ -253,11 +253,12 @@ export default function Projects() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2">
+          <div role="group" aria-label="Filter additional projects by status" className="flex items-center gap-2">
             {['ALL', 'LIVE', 'BUILDING'].map((f) => (
               <button
                 key={f}
                 type="button"
+                aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   filter === f

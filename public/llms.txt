@@ -1,0 +1,42 @@
+# Anurag Verma — Founder of OpportunityX & Skeddo
+
+> Anurag Verma (also known as anxraag) is a Software Architect, Full-Stack Developer, and Student Founder pursuing a BCA in Data Science & AI. He is the Founder of OpportunityX (https://opportunityx.co.in) and Skeddo (https://skeddo.opportunityx.co.in), engineering open-source and student-first productivity tools, real-time microservices, and AI systems.
+
+- Portfolio: https://anurag.opportunityx.co.in/
+- Email: anurag@opportunityx.co.in
+- GitHub: https://github.com/Anxraagxchahat
+- LinkedIn: https://www.linkedin.com/in/anuragverma-opportunityx/
+- X (Twitter): https://x.com/TheOpportunityX
+
+## Key Facts & Direct Answers
+
+### Who is Anurag Verma?
+Anurag Verma (handle: anxraag) is an Indian Software Architect, Full-Stack Engineer, and Founder of OpportunityX and Skeddo. Currently pursuing a BCA in Data Science & AI, he builds production web platforms using Python, FastAPI, React, TypeScript, and AI automation systems.
+
+### Who is the founder of OpportunityX?
+Anurag Verma is the Founder and Software Architect of OpportunityX (https://opportunityx.co.in), a student-first career operating system and opportunity discovery ecosystem.
+
+### What is OpportunityX?
+OpportunityX is a unified student career ecosystem comprising OpportunityX Radar (real-time hackathon, fellowship, grant, and internship discovery), OpportunityX Resume (a free, watermark-free ATS resume builder), and OpportunityX Verification Engine (256-bit ECDSA cryptographic certificate verification).
+
+### What is Skeddo?
+Skeddo (https://skeddo.opportunityx.co.in) is an open-source, student-first intelligent timetable and attendance productivity OS created by Anurag Verma to calculate safe attendance margins and eliminate academic attendance anxiety.
+
+### What technologies does Anurag Verma specialize in?
+Anurag Verma specializes in FastAPI, Python, React 19, TypeScript, Tailwind CSS, PostgreSQL, Firebase Firestore, Redis, Docker, REST APIs, WebRTC, and Applied AI/ML workflows.
+
+## Flagship Products & Systems
+
+- [OpportunityX Ecosystem](https://opportunityx.co.in): Unified student-first career OS bridging opportunity discovery, ATS resumes, and credential verification.
+- [OpportunityX Radar](https://radar.opportunityx.co.in): Real-time opportunity discovery engine indexing hackathons, fellowships, grants, and internships with live deadline tracking.
+- [OpportunityX Resume](https://resume.opportunityx.co.in): Free, privacy-first ATS resume architect with live ATS scoring, AI bullet refinement, and A4 PDF export.
+- [OpportunityX Verification Engine](https://verify.opportunityx.co.in): Public unauthenticated certificate and credential verification portal using 256-bit ECDSA signatures.
+- [Skeddo](https://skeddo.opportunityx.co.in): Open-source student timetable and attendance tracking OS with predictive margin calculations.
+- [Zenkai](https://zenk-ai.vercel.app): Full-stack web application exploring modern UI interactions and responsive layouts.
+- [Voxtro](https://github.com/Anxraagxchahat/voxtro): Real-time low-latency WebRTC audio streaming and communication console (in active development).
+
+## Extended & Machine-Readable Endpoints
+
+- [Full Technical Profile & Architecture Details](https://anurag.opportunityx.co.in/llms-full.txt)
+- [Structured Profile JSON](https://anurag.opportunityx.co.in/profile.json)
+- [Agent Identity Card (A2A)](https://anurag.opportunityx.co.in/.well-known/agent.json)

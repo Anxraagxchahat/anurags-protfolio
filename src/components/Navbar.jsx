@@ -99,36 +99,58 @@ export default function Navbar() {
 
   useEffect(() => {
     let ticking = false;
-
-    const updateActiveSection = () => {
-      setScrolled(window.scrollY > 25);
-      const pos = window.scrollY + 140;
-
-      for (const link of NAV_LINKS) {
-        const el = document.querySelector(link.target);
-        if (el && pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight) {
-          setActive(link.id);
-        }
-      }
-      ticking = false;
-    };
-
-    const onScroll = () => {
+    const handleScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateActiveSection);
+        window.requestAnimationFrame(() => {
+          const isScrolled = window.scrollY > 25;
+          setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+          ticking = false;
+        });
         ticking = true;
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    // Defer initial run until after DOM paint to avoid forced reflow
-    const rafId = window.requestAnimationFrame(updateActiveSection);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // IntersectionObserver to track active sections without forced layout reflow
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: 0,
+      }
+    );
+
+    NAV_LINKS.forEach((link) => {
+      const targetId = link.target.replace('#', '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        observer.observe(el);
+      }
+    });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <>
@@ -150,7 +172,7 @@ export default function Navbar() {
               <a
                 key={link.id}
                 href={link.target}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand ${
                   active === link.id
                     ? 'text-text-primary font-semibold'
                     : 'text-text-secondary hover:text-text-primary'
@@ -173,7 +195,7 @@ export default function Navbar() {
 
             <a
               href="#contact"
-              className="group hidden items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-4 py-1.5 text-xs font-semibold text-text-primary transition-all duration-200 hover:border-border-strong hover:bg-surface-hover sm:flex"
+              className="group hidden items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-4 py-1.5 text-xs font-semibold text-text-primary transition-all duration-200 hover:border-border-strong hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand sm:flex"
             >
               <span>Connect</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -183,7 +205,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="flex rounded-full border border-border-subtle bg-surface p-2 text-text-primary transition-colors hover:bg-surface-hover md:hidden cursor-pointer"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              className="flex rounded-full border border-border-subtle bg-surface p-2 text-text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand md:hidden cursor-pointer"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -194,13 +218,23 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: EASE.expo }}
-            className="fixed inset-x-4 top-20 z-40 flex flex-col gap-2 rounded-3xl glass-panel p-6 shadow-glass-xl md:hidden border border-border-strong"
-          >
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px] md:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              id="mobile-nav-drawer"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.25, ease: EASE.expo }}
+              className="fixed inset-x-4 top-20 z-40 flex flex-col gap-2 rounded-3xl glass-panel p-6 shadow-glass-xl md:hidden border border-border-strong"
+            >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <a
@@ -235,6 +269,7 @@ export default function Navbar() {
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

@@ -27,8 +27,12 @@
     })();
   </script>
 
-  <!-- Canonical & Favicon Infrastructure -->
-  <link rel="canonical" href="https://opportunityx.co.in/" />
+  <!-- Canonical, LLM Index, Machine API & Favicon Infrastructure -->
+  <link rel="canonical" href="https://anurag.opportunityx.co.in/" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Technical Context" />
+  <link rel="alternate" type="application/json" href="/profile.json" title="Machine-Readable Profile JSON" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate icon" type="image/png" href="/brand/favicon/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="/brand/pwa/apple-touch-icon.png" />
@@ -51,6 +55,10 @@
     content="Personal portfolio of Anurag Verma, Software Architect and Founder of OpportunityX &amp; Skeddo. Engineering open-source and student-first productivity tools, high-performance web systems, real-time microservices, and AI architectures."
   />
   <meta name="author" content="Anurag Verma" />
+  <meta name="citation_title" content="Anurag Verma | Founder of OpportunityX &amp; Skeddo" />
+  <meta name="citation_author" content="Anurag Verma" />
+  <meta name="citation_public_url" content="https://anurag.opportunityx.co.in/" />
+  <meta property="article:modified_time" content="2026-12-02T20:38:00+05:30" />
   <meta
     name="keywords"
     content="Anurag Verma, OpportunityX, Skeddo, Software Architect, Student Founder, Full-Stack Developer, AI, Python, FastAPI, React, Open Source Productivity Tools, OpportunityX Radar, OpportunityX Resume, Skeddo Attendance Dashboard"
@@ -59,19 +67,19 @@
 
   <!-- 2. Open Graph / Social Sharing (LinkedIn, Facebook, Discord) -->
   <meta property="og:type" content="profile" />
-  <meta property="og:site_name" content="Anurag Verma Portfolio" />
+  <meta property="og:site_name" content="Anurag Verma — Founder of OpportunityX" />
   <meta property="og:title" content="Anurag Verma | Founder of OpportunityX &amp; Skeddo" />
   <meta
     property="og:description"
-    content="Software Architect &amp; Founder building open-source and student-first productivity tools (OpportunityX, Skeddo). Scalable backends, AI workflows, and reactive frontend architectures."
+    content="Anurag Verma is the Founder of OpportunityX &amp; Skeddo. Software Architect building open-source and student-first productivity tools, scalable FastAPI/React systems, and AI workflows."
   />
-  <meta property="og:url" content="https://opportunityx.co.in/" />
-  <meta property="og:image" content="https://opportunityx.co.in/anurag.jpg" />
-  <meta property="og:image:secure_url" content="https://opportunityx.co.in/anurag.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:url" content="https://anurag.opportunityx.co.in/" />
+  <meta property="og:image" content="https://anurag.opportunityx.co.in/brand/social/og-image-dark.png" />
+  <meta property="og:image:secure_url" content="https://anurag.opportunityx.co.in/brand/social/og-image-dark.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Anurag Verma Software Engineer" />
+  <meta property="og:image:alt" content="Anurag Verma — Founder of OpportunityX &amp; Skeddo" />
   <meta property="profile:first_name" content="Anurag" />
   <meta property="profile:last_name" content="Verma" />
   <meta property="profile:username" content="anxraag" />
@@ -83,49 +91,292 @@
   <meta name="twitter:title" content="Anurag Verma | Founder of OpportunityX &amp; Skeddo" />
   <meta
     name="twitter:description"
-    content="Software Architect &amp; Founder building open-source and student-first productivity tools (OpportunityX, Skeddo). Scalable backends, AI workflows, and reactive frontend architectures."
+    content="Anurag Verma is the Founder of OpportunityX &amp; Skeddo. Software Architect building open-source and student-first productivity tools, scalable backends, and AI architectures."
   />
-  <meta name="twitter:image" content="https://opportunityx.co.in/anurag.jpg" />
-  <meta name="twitter:image:alt" content="Anurag Verma Software Engineer" />
+  <meta name="twitter:image" content="https://anurag.opportunityx.co.in/brand/social/twitter-card.png" />
+  <meta name="twitter:image:alt" content="Anurag Verma — Founder of OpportunityX &amp; Skeddo" />
 
-  <!-- 4. Structural JSON-LD Schema (Person & Organization) -->
+  <!-- 4. Knowledge Graph & AEO JSON-LD Schema (@graph: Person, Organization, SoftwareApplications, FAQPage, ProfilePage, WebSite) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Anurag Verma",
-    "alternateName": "anxraag",
-    "jobTitle": "Software Architect & Founder",
-    "url": "https://opportunityx.co.in",
-    "image": "https://opportunityx.co.in/avatar.jpg",
-    "sameAs": [
-      "https://www.linkedin.com/in/anxraag/",
-      "https://github.com/Anxraagxchahat",
-      "https://x.com/TheOpportunityX"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "OpportunityX",
-      "url": "https://opportunityx.co.in",
-      "logo": "https://opportunityx.co.in"
-    },
-    "knowsAbout": [
-      "Software Architecture",
-      "Full-Stack Development",
-      "Data Science",
-      "Artificial Intelligence",
-      "Python",
-      "FastAPI",
-      "React",
-      "Automation Systems"
-    ],
-    "publishingPrinciples": "https://opportunityx.co.in"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://anurag.opportunityx.co.in/#person",
+        "name": "Anurag Verma",
+        "alternateName": ["anxraag", "Founder of OpportunityX"],
+        "jobTitle": "Founder & Software Architect",
+        "description": "Anurag Verma is the Founder of OpportunityX and Skeddo, Software Architect, and Full-Stack AI Engineer building student-first productivity and opportunity discovery systems.",
+        "url": "https://anurag.opportunityx.co.in/",
+        "email": "mailto:anurag@opportunityx.co.in",
+        "mainEntityOfPage": {
+          "@id": "https://anurag.opportunityx.co.in/#profilepage"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://anurag.opportunityx.co.in/anurag.jpg",
+          "width": 400,
+          "height": 400
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/anuragverma-opportunityx/",
+          "https://github.com/Anxraagxchahat",
+          "https://x.com/TheOpportunityX",
+          "https://opportunityx.co.in/"
+        ],
+        "worksFor": {
+          "@id": "https://opportunityx.co.in/#organization"
+        },
+        "owns": [
+          { "@id": "https://opportunityx.co.in/#organization" },
+          { "@id": "https://radar.opportunityx.co.in/#app" },
+          { "@id": "https://resume.opportunityx.co.in/#app" },
+          { "@id": "https://verify.opportunityx.co.in/#app" },
+          { "@id": "https://skeddo.opportunityx.co.in/#app" }
+        ],
+        "knowsAbout": [
+          "OpportunityX",
+          "Skeddo",
+          "Software Architecture",
+          "Full-Stack Development",
+          "Data Science",
+          "Artificial Intelligence",
+          "Python",
+          "FastAPI",
+          "React",
+          "TypeScript",
+          "Automation Systems"
+        ],
+        "publishingPrinciples": "https://opportunityx.co.in/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://opportunityx.co.in/#organization",
+        "name": "OpportunityX",
+        "url": "https://opportunityx.co.in/",
+        "description": "Student-first career operating system and opportunity discovery ecosystem founded by Anurag Verma.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://anurag.opportunityx.co.in/brand/icon/light/opportunityx-icon-light.png"
+        },
+        "founder": {
+          "@id": "https://anurag.opportunityx.co.in/#person"
+        },
+        "sameAs": [
+          "https://opportunityx.co.in/",
+          "https://radar.opportunityx.co.in/",
+          "https://resume.opportunityx.co.in/",
+          "https://verify.opportunityx.co.in/",
+          "https://skeddo.opportunityx.co.in/",
+          "https://x.com/TheOpportunityX"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://radar.opportunityx.co.in/#app",
+        "name": "OpportunityX Radar",
+        "url": "https://radar.opportunityx.co.in/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Real-time opportunity discovery engine aggregating global hackathons, competitive fellowships, open-source grants, and internships with live deadline tracking.",
+        "creator": { "@id": "https://anurag.opportunityx.co.in/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://resume.opportunityx.co.in/#app",
+        "name": "OpportunityX Resume",
+        "url": "https://resume.opportunityx.co.in/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Free, watermark-free ATS resume builder for students and developers with real-time ATS scoring, AI bullet refinement, and pixel-accurate A4 PDF export.",
+        "creator": { "@id": "https://anurag.opportunityx.co.in/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://verify.opportunityx.co.in/#app",
+        "name": "OpportunityX Verification Engine",
+        "url": "https://verify.opportunityx.co.in/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "description": "Public unauthenticated credential verification portal using 256-bit ECDSA digital signatures and QR codes to authenticate OpportunityX certificates.",
+        "creator": { "@id": "https://anurag.opportunityx.co.in/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://skeddo.opportunityx.co.in/#app",
+        "name": "Skeddo",
+        "url": "https://skeddo.opportunityx.co.in/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "description": "Open-source, student-first intelligent timetable and attendance productivity OS with predictive margin calculations and offline-first persistence.",
+        "creator": { "@id": "https://anurag.opportunityx.co.in/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anurag.opportunityx.co.in/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is Anurag Verma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anurag Verma (also known as anxraag) is an Indian Software Architect, Full-Stack Engineer, and the Founder of OpportunityX and Skeddo. Pursuing a BCA in Data Science & AI, he builds open-source and student-first web platforms using Python, FastAPI, React, and AI automation systems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is the founder of OpportunityX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anurag Verma is the Founder and Software Architect of OpportunityX (opportunityx.co.in), a unified student-first career operating system and opportunity discovery ecosystem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is OpportunityX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpportunityX is a student career ecosystem engineered by Anurag Verma that unifies OpportunityX Radar (real-time hackathon, fellowship, grant, and internship discovery), OpportunityX Resume (a free, watermark-free ATS resume builder), and OpportunityX Verification Engine (256-bit ECDSA certificate authentication)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Skeddo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Skeddo (skeddo.opportunityx.co.in) is an open-source, student-first attendance tracking and timetable optimization OS created by Anurag Verma to calculate safe attendance margins and eliminate academic attendance anxiety."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What technologies does Anurag Verma specialize in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anurag Verma specializes in FastAPI, Python, React 19, TypeScript, Tailwind CSS, PostgreSQL, Firebase Firestore, Redis, Docker, REST APIs, WebRTC, and Applied AI/ML workflows."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://anurag.opportunityx.co.in/#architecture-brief",
+        "headline": "Engineering Student-First Career Infrastructure: OpportunityX & Skeddo Architecture",
+        "description": "Technical comparison and architecture overview of OpportunityX Radar, OpportunityX Resume, OpportunityX Verification Engine (256-bit ECDSA), and Skeddo Attendance OS by Anurag Verma.",
+        "author": {
+          "@id": "https://anurag.opportunityx.co.in/#person"
+        },
+        "publisher": {
+          "@id": "https://anurag.opportunityx.co.in/#person"
+        },
+        "datePublished": "2026-06-01",
+        "dateModified": "2026-12-02",
+        "mainEntityOfPage": {
+          "@id": "https://anurag.opportunityx.co.in/#profilepage"
+        },
+        "about": [
+          { "@id": "https://opportunityx.co.in/#organization" },
+          { "@id": "https://radar.opportunityx.co.in/#app" },
+          { "@id": "https://resume.opportunityx.co.in/#app" },
+          { "@id": "https://verify.opportunityx.co.in/#app" },
+          { "@id": "https://skeddo.opportunityx.co.in/#app" }
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://anurag.opportunityx.co.in/#profilepage",
+        "url": "https://anurag.opportunityx.co.in/",
+        "name": "Anurag Verma | Founder of OpportunityX & Skeddo",
+        "dateCreated": "2026-06-01",
+        "dateModified": "2026-12-02",
+        "mainEntity": {
+          "@id": "https://anurag.opportunityx.co.in/#person"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://anurag.opportunityx.co.in/#website",
+        "url": "https://anurag.opportunityx.co.in/",
+        "name": "Anurag Verma — Founder of OpportunityX",
+        "dateModified": "2026-12-02",
+        "publisher": {
+          "@id": "https://anurag.opportunityx.co.in/#person"
+        }
+      }
+    ]
   }
   </script>
 </head>
 
 <body class="antialiased selection:bg-accent-subtle selection:text-accent-brand">
-  <div id="root"></div>
+  <div id="root">
+    <!-- Pre-hydration semantic fallback for search & AI crawlers (replaced immediately on React mount) -->
+    <main style="max-width:720px;margin:40px auto;padding:0 16px;font-family:system-ui,sans-serif">
+      <h1>Anurag Verma — Founder of OpportunityX &amp; Skeddo</h1>
+      <p>
+        Anurag Verma (anxraag) is a Software Architect, Full-Stack Developer, and Founder of
+        <a href="https://opportunityx.co.in">OpportunityX</a> and
+        <a href="https://skeddo.opportunityx.co.in">Skeddo</a>.
+        Currently pursuing a BCA in Data Science &amp; AI, he engineers open-source and student-first productivity tools, real-time microservices, and AI systems.
+      </p>
+      <h2>Flagship Products &amp; Systems</h2>
+      <ul>
+        <li><a href="https://radar.opportunityx.co.in">OpportunityX Radar</a> — Real-Time Opportunity Discovery Engine</li>
+        <li><a href="https://resume.opportunityx.co.in">OpportunityX Resume</a> — Free, Watermark-Free ATS Resume Architect</li>
+        <li><a href="https://verify.opportunityx.co.in">OpportunityX Verification Engine</a> — 256-bit ECDSA Credential Portal</li>
+        <li><a href="https://skeddo.opportunityx.co.in">Skeddo</a> — Student-First Attendance &amp; Timetable OS</li>
+      </ul>
+      <h2>Architecture &amp; Engineering Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Problem Solved</th>
+            <th>Key Technical Differentiator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OpportunityX Radar</td>
+            <td>Scattered hackathons, fellowships &amp; grants</td>
+            <td>Real-time deadline urgency tracking &amp; zero-latency client taxonomy filtering</td>
+          </tr>
+          <tr>
+            <td>OpportunityX Resume</td>
+            <td>Paywalled PDF exports &amp; forced watermarks</td>
+            <td>100% free forever, 0 watermarks, client-side ATS scoring, A4 PDF export</td>
+          </tr>
+          <tr>
+            <td>OpportunityX Verification</td>
+            <td>Easily falsified static PDF certificates</td>
+            <td>256-bit ECDSA digital signatures, QR verification, W3C credential metadata</td>
+          </tr>
+          <tr>
+            <td>Skeddo</td>
+            <td>Slow campus portals without threshold math</td>
+            <td>Predictive safe-skip attendance margin calculator &amp; offline-first storage</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Frequently Asked Questions</h2>
+      <dl>
+        <dt>Who is Anurag Verma?</dt>
+        <dd>Anurag Verma (anxraag) is an Indian Software Architect, Full-Stack Engineer, and the Founder of OpportunityX and Skeddo.</dd>
+        <dt>Who is the founder of OpportunityX?</dt>
+        <dd>Anurag Verma is the Founder and Software Architect of OpportunityX (opportunityx.co.in).</dd>
+        <dt>What is OpportunityX?</dt>
+        <dd>OpportunityX is a unified student career ecosystem comprising OpportunityX Radar, OpportunityX Resume, and OpportunityX Verification Engine.</dd>
+        <dt>What is Skeddo?</dt>
+        <dd>Skeddo is an open-source attendance tracking and timetable optimization OS created by Anurag Verma.</dd>
+        <dt>What technologies does Anurag Verma specialize in?</dt>
+        <dd>Python, FastAPI, React 19, TypeScript, Tailwind CSS, PostgreSQL, Firebase Firestore, Redis, Docker, and Applied AI/ML workflows.</dd>
+      </dl>
+    </main>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

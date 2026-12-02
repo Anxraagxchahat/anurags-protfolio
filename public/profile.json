@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-02",
+  "canonical_url": "https://anurag.opportunityx.co.in/",
+  "identity": {
+    "name": "Anurag Verma",
+    "alternate_name": "anxraag",
+    "role": "Founder & Software Architect",
+    "education": "BCA in Data Science & AI",
+    "email": "anurag@opportunityx.co.in",
+    "availability": "Open for software engineering internships, technical collaborations, and product engineering",
+    "profiles": {
+      "portfolio": "https://anurag.opportunityx.co.in/",
+      "organization": "https://opportunityx.co.in/",
+      "github": "https://github.com/Anxraagxchahat",
+      "linkedin": "https://www.linkedin.com/in/anuragverma-opportunityx/",
+      "x": "https://x.com/TheOpportunityX"
+    }
+  },
+  "organization": {
+    "name": "OpportunityX",
+    "founder": "Anurag Verma",
+    "url": "https://opportunityx.co.in/",
+    "mission": "Student-first career operating system bridging opportunity discovery, ATS resume creation, and cryptographic credential verification."
+  },
+  "products": [
+    {
+      "id": "opportunityx-radar",
+      "name": "OpportunityX Radar",
+      "status": "LIVE",
+      "url": "https://radar.opportunityx.co.in/",
+      "category": "Live Discovery Engine",
+      "summary": "Real-time opportunity discovery engine indexing hackathons, fellowships, grants, and internships with deadline urgency tracking.",
+      "stack": ["React", "FastAPI", "Python", "Tailwind CSS"]
+    },
+    {
+      "id": "opportunityx-resume",
+      "name": "OpportunityX Resume",
+      "status": "LIVE",
+      "url": "https://resume.opportunityx.co.in/",
+      "category": "ATS Resume Architect",
+      "summary": "100% free, watermark-free ATS resume builder with live ATS scoring, AI bullet refinement, and pixel-accurate A4 PDF export.",
+      "stack": ["React", "TypeScript", "FastAPI", "Tailwind CSS", "Vite"]
+    },
+    {
+      "id": "opportunityx-verification",
+      "name": "OpportunityX Verification Engine",
+      "status": "LIVE",
+      "url": "https://verify.opportunityx.co.in/",
+      "category": "Credential Infrastructure",
+      "summary": "Public unauthenticated credential portal using 256-bit ECDSA digital signatures and QR codes.",
+      "stack": ["React", "FastAPI", "Python", "Firebase Firestore", "Tailwind CSS"]
+    },
+    {
+      "id": "skeddo",
+      "name": "Skeddo",
+      "status": "LIVE",
+      "url": "https://skeddo.opportunityx.co.in/",
+      "category": "Student Productivity OS",
+      "summary": "Open-source student attendance tracker and timetable OS with predictive safe-skip margin calculations.",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Vite"]
+    },
+    {
+      "id": "zenkai",
+      "name": "Zenkai",
+      "status": "LIVE",
+      "url": "https://zenk-ai.vercel.app/",
+      "category": "Full-Stack Web App",
+      "summary": "Responsive web application exploring modern UI micro-interactions and layout systems.",
+      "stack": ["React", "Tailwind CSS", "Vite", "Vercel"]
+    },
+    {
+      "id": "voxtro",
+      "name": "Voxtro",
+      "status": "BUILDING",
+      "url": "https://github.com/Anxraagxchahat/voxtro",
+      "category": "Real-Time WebRTC Audio",
+      "summary": "Low-latency WebRTC peer audio streaming and collaborative voice console.",
+      "stack": ["WebRTC", "React", "FastAPI"]
+    }
+  ],
+  "core_stack": [
+    "Python",
+    "FastAPI",
+    "React 19",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "Firebase Firestore",
+    "Redis",
+    "Docker",
+    "WebRTC",
+    "Applied AI/ML"
+  ],
+  "faqs": [
+    {
+      "question": "Who is the founder of OpportunityX?",
+      "answer": "Anurag Verma (anxraag) is the Founder and Software Architect of OpportunityX (opportunityx.co.in)."
+    },
+    {
+      "question": "What is OpportunityX?",
+      "answer": "OpportunityX is a unified student career ecosystem comprising OpportunityX Radar, OpportunityX Resume, and OpportunityX Verification Engine."
+    },
+    {
+      "question": "What is Skeddo?",
+      "answer": "Skeddo is an open-source attendance tracking and timetable optimization OS created by Anurag Verma."
+    }
+  ]
+}

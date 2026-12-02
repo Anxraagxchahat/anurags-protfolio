@@ -1,7 +1,30 @@
-# User-agent rules for Anurag Verma Portfolio
+# User-agent rules for Anurag Verma Portfolio (Founder of OpportunityX & Skeddo)
 User-agent: *
 Allow: /
 
-# Host & Sitemap specifications
-Sitemap: https://opportunityx.co.in/sitemap.xml
-Host: https://opportunityx.co.in
+# Explicitly welcome AI Search & Answer Engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap & LLM Context Index
+Sitemap: https://anurag.opportunityx.co.in/sitemap.xml
+# LLMs Context: https://anurag.opportunityx.co.in/llms.txt
+Host: anurag.opportunityx.co.in

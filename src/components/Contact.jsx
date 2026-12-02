@@ -1,19 +1,40 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Send, ArrowRight, MessageSquare, Check } from 'lucide-react';
+import { Mail, Send, ArrowRight, MessageSquare, Check, Copy, Sparkles } from 'lucide-react';
 import SectionShell from './ui/SectionShell';
 import { socialLinks } from '../data/socialLinks';
 import { VIEWPORT, EASE } from '../lib/motion';
+
+const CONTACT_EMAIL = 'anurag@opportunityx.co.in';
+
+const INQUIRY_TOPICS = [
+  'Internship / Role',
+  'Collaboration',
+  'OpportunityX / Skeddo',
+  'General',
+];
 
 const FIELD_CLASS =
   'w-full rounded-xl border border-border-subtle bg-surface px-4 py-3 text-sm text-text-primary placeholder:text-text-muted outline-none transition-all duration-200 focus:border-border-strong focus:bg-surface-elevated focus:ring-1 focus:ring-border-strong';
 
 export default function Contact() {
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    topic: INQUIRY_TOPICS[0],
+    message: '',
+  });
   const [submitted, setSubmitted] = useState(false);
   const [activationRequired, setActivationRequired] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [error, setError] = useState('');
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(CONTACT_EMAIL);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +44,7 @@ export default function Contact() {
     setError('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/vermakumaranurag@gmail.com', {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -32,8 +53,9 @@ export default function Contact() {
         body: JSON.stringify({
           name: formState.name,
           email: formState.email,
+          topic: formState.topic,
           message: formState.message,
-          _subject: `New Developer Portfolio Message from ${formState.name}`,
+          _subject: `[${formState.topic}] Portfolio Message from ${formState.name}`,
           _captcha: 'false',
         }),
       });
@@ -43,7 +65,7 @@ export default function Contact() {
         if (data.success === 'true') {
           setSubmitted(true);
           setActivationRequired(false);
-          setFormState({ name: '', email: '', message: '' });
+          setFormState({ name: '', email: '', topic: INQUIRY_TOPICS[0], message: '' });
           setTimeout(() => {
             setSubmitted(false);
           }, 6000);
@@ -53,7 +75,7 @@ export default function Contact() {
         ) {
           setSubmitted(true);
           setActivationRequired(true);
-          setFormState({ name: '', email: '', message: '' });
+          setFormState({ name: '', email: '', topic: INQUIRY_TOPICS[0], message: '' });
         } else {
           setError(data.message || 'Failed to send message. Please try again.');
         }
@@ -131,9 +153,9 @@ export default function Contact() {
           transition={{ duration: 0.7, ease: EASE.expo }}
           className="lg:col-span-7"
         >
-          <div className="glass-card flex h-full flex-col justify-center rounded-3xl border border-border-subtle p-6 md:p-8">
+          <div className="glass-card flex h-full flex-col justify-between rounded-3xl border border-border-subtle p-6 md:p-8">
             {submitted ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
+              <div className="my-auto flex flex-col items-center justify-center gap-4 py-12 text-center">
                 <div
                   className="flex h-14 w-14 items-center justify-center rounded-full text-white text-xl shadow-subtle"
                   style={{ background: 'var(--brand-gradient)' }}
@@ -143,10 +165,10 @@ export default function Contact() {
 
                 {activationRequired ? (
                   <div className="space-y-2 max-w-sm">
-                    <h4 className="text-lg font-bold text-text-primary">Form Activation Notice</h4>
+                    <h3 className="text-lg font-bold text-text-primary">Form Activation Notice</h3>
                     <p className="text-xs leading-relaxed text-text-muted">
                       FormSubmit requires an initial activation. An email was dispatched to{' '}
-                      <strong className="text-text-primary">vermakumaranurag@gmail.com</strong>.
+                      <strong className="text-text-primary">{CONTACT_EMAIL}</strong>.
                       Please activate the form endpoint.
                     </p>
                     <button
@@ -162,7 +184,7 @@ export default function Contact() {
                   </div>
                 ) : (
                   <div className="space-y-1 max-w-sm">
-                    <h4 className="text-lg font-bold text-text-primary">Message Transmitted!</h4>
+                    <h3 className="text-lg font-bold text-text-primary">Message Transmitted!</h3>
                     <p className="text-xs leading-relaxed text-text-muted">
                       Thank you for reaching out. Anurag will review your message and reply promptly.
                     </p>
@@ -170,64 +192,151 @@ export default function Contact() {
                 )}
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <div className="space-y-1.5">
-                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formState.name}
-                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    placeholder="e.g. Alex Rivera"
-                    className={FIELD_CLASS}
-                  />
+              <form
+                onSubmit={handleSubmit}
+                aria-label="Contact Anurag Verma"
+                className="flex h-full flex-col justify-between gap-5"
+              >
+                {/* Form Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-text-muted">
+                      <Sparkles className="h-3 w-3" style={{ color: 'var(--color-accent-brand)' }} />
+                      <span>Direct Dispatch</span>
+                    </div>
+                    <h3 className="text-lg font-bold tracking-tight text-text-primary">
+                      Send a Message
+                    </h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy official email address"
+                    className="flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-1.5 font-mono text-[11px] font-semibold text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary cursor-pointer"
+                  >
+                    <span>{CONTACT_EMAIL}</span>
+                    {copiedEmail ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5 text-text-muted" />
+                    )}
+                  </button>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formState.email}
-                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    placeholder="alex@company.com"
-                    className={FIELD_CLASS}
-                  />
+                {/* Inquiry Topic Selector */}
+                <div className="space-y-2">
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                    Topic
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="Select inquiry topic"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {INQUIRY_TOPICS.map((topic) => {
+                      const isSelected = formState.topic === topic;
+                      return (
+                        <button
+                          key={topic}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setFormState({ ...formState, topic })}
+                          className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-all duration-200 cursor-pointer ${
+                            isSelected
+                              ? 'bg-text-primary text-canvas shadow-subtle'
+                              : 'border border-border-subtle bg-surface text-text-secondary hover:border-border-strong hover:text-text-primary'
+                          }`}
+                        >
+                          {topic}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="font-mono text-[11px] uppercase tracking-wider text-text-muted"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={formState.name}
+                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                      placeholder="e.g. Alex Rivera"
+                      className={FIELD_CLASS}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="font-mono text-[11px] uppercase tracking-wider text-text-muted"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formState.email}
+                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      placeholder="alex@company.com"
+                      className={FIELD_CLASS}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 flex-1 flex flex-col">
+                  <label
+                    htmlFor="contact-message"
+                    className="font-mono text-[11px] uppercase tracking-wider text-text-muted"
+                  >
                     Project / Collaboration Brief
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
-                    rows={4}
+                    rows={5}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Tell me about your product requirements, internship role, or project..."
-                    className={`${FIELD_CLASS} resize-none`}
+                    className={`${FIELD_CLASS} flex-1 resize-none`}
                   />
                 </div>
 
                 {error && (
-                  <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-500">
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-500"
+                  >
                     {error}
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-subtle transition-all duration-200 hover:brightness-105 disabled:opacity-50 cursor-pointer"
-                  style={{ background: 'var(--brand-gradient)' }}
-                >
-                  <span>{isSubmitting ? 'Transmitting Dispatch...' : 'Transmit Message'}</span>
-                  {!isSubmitting && <Send className="h-3.5 w-3.5" />}
-                </button>
+                <div className="space-y-2 pt-1">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-subtle transition-all duration-200 hover:brightness-105 disabled:opacity-50 cursor-pointer"
+                    style={{ background: 'var(--brand-gradient)' }}
+                  >
+                    <span>{isSubmitting ? 'Transmitting Dispatch...' : 'Transmit Message'}</span>
+                    {!isSubmitting && <Send className="h-3.5 w-3.5" />}
+                  </button>
+                  <p className="text-center font-mono text-[10px] text-text-muted">
+                    Delivered directly to {CONTACT_EMAIL}
+                  </p>
+                </div>
               </form>
             )}
           </div>

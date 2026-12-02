@@ -17,13 +17,15 @@ export default function SectionShell({
   className = '',
   headingClassName = '',
   children,
+  ...rest
 }) {
   const aligned = align === 'center' ? 'items-center text-center' : 'items-start text-left';
 
   return (
     <section
       id={id}
-      className={`relative overflow-hidden px-4 sm:px-6 py-20 sm:py-24 md:py-32 ${className}`}
+      {...rest}
+      className={`relative scroll-mt-20 overflow-hidden px-4 sm:px-6 py-20 sm:py-24 md:py-32 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl">
         <motion.div

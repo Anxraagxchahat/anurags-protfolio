@@ -45,7 +45,7 @@ function ActiveCursor() {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden custom-cursor-layer" aria-hidden="true">
       {/* Precision center dot */}
       <motion.div
         style={{ x: cursorX, y: cursorY }}

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Terminal, Brain, Rocket, HeartHandshake, CheckCircle2 } from 'lucide-react';
 import SectionShell from './ui/SectionShell';
-import { VIEWPORT, staggerContainer, fadeUp } from '../lib/motion';
+import { VIEWPORT, EASE, staggerContainer, fadeUp } from '../lib/motion';
 
 const PILLARS = [
   {
@@ -35,6 +35,43 @@ const HIGHLIGHTS = [
   { label: 'Ecosystem', value: 'Founder @ OpportunityX' },
   { label: 'Preferred Stack', value: 'FastAPI + React' },
   { label: 'Core Philosophy', value: 'Ship Real Products' },
+];
+
+const QUICK_ANSWERS = [
+  {
+    q: 'Who is the founder of OpportunityX?',
+    a: 'Anurag Verma (anxraag) is the Founder and Software Architect of OpportunityX (opportunityx.co.in), a unified student-first career operating system and opportunity discovery ecosystem.',
+  },
+  {
+    q: 'What is OpportunityX?',
+    a: 'OpportunityX unifies OpportunityX Radar (real-time hackathon, fellowship, grant & internship discovery), OpportunityX Resume (free, watermark-free ATS resume builder), and OpportunityX Verification Engine (256-bit ECDSA certificate authentication).',
+  },
+  {
+    q: 'What is Skeddo?',
+    a: 'Skeddo is an open-source, student-first attendance tracking and timetable optimization OS created by Anurag Verma to calculate safe attendance margins and eliminate academic attendance anxiety.',
+  },
+  {
+    q: 'What technologies does Anurag Verma specialize in?',
+    a: 'Anurag Verma specializes in FastAPI, Python, React 19, TypeScript, Tailwind CSS, PostgreSQL, Firebase Firestore, Redis, Docker, REST APIs, WebRTC, and Applied AI/ML workflows.',
+  },
+];
+
+const ARCHITECTURE_COMPARISONS = [
+  {
+    system: 'OpportunityX Resume',
+    replaces: 'Paywalled & watermarked builders',
+    edge: '₹0 forever, 0 watermarks, no forced login, client-side ATS scoring & A4 PDF export',
+  },
+  {
+    system: 'OpportunityX Verify',
+    replaces: 'Easily forged static PDFs',
+    edge: '256-bit ECDSA signatures, QR lookup & W3C verifiable credential lifecycle',
+  },
+  {
+    system: 'Skeddo Attendance OS',
+    replaces: 'Threshold-blind campus portals',
+    edge: 'Predictive safe-skip margin calculator & offline-first timetable persistence',
+  },
 ];
 
 export default function About() {
@@ -134,6 +171,63 @@ export default function About() {
           ))}
         </motion.div>
       </div>
+
+      {/* Answer-Engine-Optimized Quick Reference (Matches FAQPage JSON-LD) */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT}
+        transition={{ duration: 0.6, ease: EASE.expo }}
+        className="mt-12 border-t border-border-subtle pt-10"
+      >
+        <div className="mb-6 flex items-center justify-between">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-text-muted">
+            Quick Reference &amp; Direct Answers
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {QUICK_ANSWERS.map((item) => (
+            <div
+              key={item.q}
+              className="glass-card rounded-2xl border border-border-subtle p-5"
+            >
+              <h3 className="text-sm font-bold text-text-primary tracking-tight">
+                {item.q}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Quotable Architecture & Comparison Matrix for GEO */}
+        <div className="mt-6 glass-card rounded-2xl border border-border-subtle p-5 overflow-x-auto">
+          <div className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-text-muted">
+            System Benchmarks &amp; Differentiators
+          </div>
+          <table className="w-full min-w-[520px] text-left border-collapse">
+            <thead>
+              <tr className="border-b border-border-subtle font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                <th className="pb-2.5 pr-4">System</th>
+                <th className="pb-2.5 pr-4">Replaces</th>
+                <th className="pb-2.5">Engineering Edge</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-subtle/60 text-xs">
+              {ARCHITECTURE_COMPARISONS.map((row) => (
+                <tr key={row.system}>
+                  <td className="py-2.5 pr-4 font-semibold text-text-primary whitespace-nowrap">
+                    {row.system}
+                  </td>
+                  <td className="py-2.5 pr-4 text-text-muted">{row.replaces}</td>
+                  <td className="py-2.5 text-text-secondary">{row.edge}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </motion.div>
     </SectionShell>
   );
 }

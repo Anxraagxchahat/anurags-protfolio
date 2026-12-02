@@ -45,7 +45,7 @@ export default function Footer() {
           <span className="text-border-strong">•</span>
 
           <a
-            href="https://www.linkedin.com/in/anxraag/"
+            href="https://www.linkedin.com/in/anuragverma-opportunityx/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-text-secondary hover:text-text-primary transition-colors"

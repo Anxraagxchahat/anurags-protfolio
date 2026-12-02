@@ -8,7 +8,7 @@ export const socialLinks = [
   },
   {
     name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/anxraag/',
+    url: 'https://www.linkedin.com/in/anuragverma-opportunityx/',
     username: 'anurag-verma',
     label: 'Professional Network',
     ariaLabel: 'Anurag Verma on LinkedIn',
@@ -22,9 +22,9 @@ export const socialLinks = [
   },
   {
     name: 'Email',
-    url: 'mailto:vermakumaranurag@gmail.com',
+    url: 'mailto:anurag@opportunityx.co.in',
     label: 'Direct Inquiry',
-    value: 'vermakumaranurag@gmail.com',
+    value: 'anurag@opportunityx.co.in',
     ariaLabel: 'Email Anurag Verma directly',
   },
   {

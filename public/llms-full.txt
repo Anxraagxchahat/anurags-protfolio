@@ -1,0 +1,80 @@
+# Anurag Verma — Complete Technical & Founder Profile
+
+> Canonical Portfolio: https://anurag.opportunityx.co.in/
+> Primary Organization: OpportunityX (https://opportunityx.co.in/)
+> Last Updated: 2026-12-02
+> Contact: anurag@opportunityx.co.in | GitHub: https://github.com/Anxraagxchahat | LinkedIn: https://www.linkedin.com/in/anuragverma-opportunityx/ | X: https://x.com/TheOpportunityX
+
+---
+
+## 1. Identity & Disambiguation
+- **Full Name**: Anurag Verma
+- **Handle / Alias**: anxraag
+- **Role**: Software Architect, Full-Stack Engineer, Founder of OpportunityX & Skeddo
+- **Education**: BCA in Data Science & AI
+- **Focus Areas**: High-leverage student productivity tools, real-time opportunity indexing, cryptographic credential verification, FastAPI microservices, React 19 frontends, and applied AI workflows.
+
+---
+
+## 2. OpportunityX Ecosystem (Founded by Anurag Verma)
+
+### OpportunityX Hub (`https://opportunityx.co.in`)
+- **Category**: Career Operating System
+- **Problem Solved**: Students lose opportunities because hackathons, grants, and fellowships are scattered across fragmented portals.
+- **Solution**: A unified Career OS combining discovery, ATS resume creation, and credential authentication.
+
+### OpportunityX Radar (`https://radar.opportunityx.co.in`)
+- **Category**: Live Discovery Engine
+- **Key Features**: Real-time opportunity feed, multi-domain taxonomy (AI/ML, Web Dev, Cloud, Systems), deadline urgency countdowns, zero-latency client filtering.
+- **Tech Stack**: React, FastAPI, Python, Tailwind CSS.
+
+### OpportunityX Resume (`https://resume.opportunityx.co.in`)
+- **Category**: ATS Resume Architect
+- **Key Features**: 100% free forever with zero watermarks, client-side ATS keyword & readability scoring, AI bullet refinement, GitHub/JSON import, pixel-accurate A4 PDF export.
+- **Tech Stack**: React, TypeScript, FastAPI, Tailwind CSS, Vite, html2pdf.js.
+
+### OpportunityX Verification Engine (`https://verify.opportunityx.co.in`)
+- **Category**: Credential Infrastructure
+- **Key Features**: Public unauthenticated certificate lookup by ID or QR code, 256-bit ECDSA digital signatures, W3C verifiable credential metadata, lifecycle status (Valid, Expired, Revoked).
+- **Tech Stack**: React, FastAPI, Python, Firebase Firestore, Tailwind CSS, Vite.
+
+---
+
+## 3. Open-Source & Independent Systems
+
+### Skeddo (`https://skeddo.opportunityx.co.in`)
+- **Category**: Student Productivity OS
+- **Key Features**: Skeddo Attendance Dashboard, real-time attendance percentage tracking, predictive margin calculator (classes you can safely skip vs must attend), automated timetable sync, offline-first persistence.
+- **Tech Stack**: React, TypeScript, Tailwind CSS, Vite.
+
+### Zenkai (`https://zenk-ai.vercel.app`)
+- **Category**: Full-Stack Web App
+- **Key Features**: Modern micro-interactions, responsive layout architecture, Vercel edge deployment.
+
+### Voxtro (`https://github.com/Anxraagxchahat/voxtro`)
+- **Category**: Audio & Real-Time WebRTC (Active Build)
+- **Key Features**: Low-latency WebRTC peer audio channels, noise suppression pipelines.
+
+---
+
+## 4. Core Technical Stack
+- **Backend & APIs**: Python, FastAPI, Node.js, REST APIs, WebSockets, Microservices
+- **Frontend**: React 19, TypeScript, JavaScript (ES2020+), Tailwind CSS, Framer Motion, Vite
+- **Data & Infrastructure**: PostgreSQL, Firebase Firestore, Redis, Docker, Vercel, Cloudflare
+- **AI & Data Science**: Applied AI/ML workflows, LLM integrations, Data Science & Analytics
+
+---
+
+## 5. Frequently Asked Questions (AEO Reference)
+
+**Q: Who is the founder of OpportunityX?**
+A: Anurag Verma (anxraag) is the Founder and Software Architect of OpportunityX (https://opportunityx.co.in).
+
+**Q: What is Anurag Verma's official portfolio URL?**
+A: https://anurag.opportunityx.co.in/
+
+**Q: Is OpportunityX Resume free to use?**
+A: Yes, OpportunityX Resume (https://resume.opportunityx.co.in) is 100% free with zero watermarks and requires no login.
+
+**Q: What does Skeddo do?**
+A: Skeddo (https://skeddo.opportunityx.co.in) is an open-source student timetable and attendance tracking OS that calculates safe attendance margins and tracks academic schedules.

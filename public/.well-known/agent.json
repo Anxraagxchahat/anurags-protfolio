@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "name": "Anurag Verma — Founder of OpportunityX & Skeddo",
+  "alternateName": "anxraag",
+  "description": "Official machine-readable agent & identity card for Anurag Verma, Software Architect and Founder of OpportunityX and Skeddo.",
+  "url": "https://anurag.opportunityx.co.in/",
+  "documentationUrl": "https://anurag.opportunityx.co.in/llms.txt",
+  "fullContextUrl": "https://anurag.opportunityx.co.in/llms-full.txt",
+  "profileEndpoint": "https://anurag.opportunityx.co.in/profile.json",
+  "provider": {
+    "organization": "OpportunityX",
+    "url": "https://opportunityx.co.in/"
+  },
+  "contact": {
+    "email": "anurag@opportunityx.co.in",
+    "github": "https://github.com/Anxraagxchahat",
+    "linkedin": "https://www.linkedin.com/in/anuragverma-opportunityx/",
+    "x": "https://x.com/TheOpportunityX"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "machineReadableProfile": true,
+    "llmsTxt": true,
+    "schemaGraph": true
+  },
+  "skills": [
+    {
+      "id": "software-architecture",
+      "name": "Full-Stack & Microservices Architecture",
+      "description": "Designing scalable FastAPI, Python, React 19, TypeScript, PostgreSQL, Redis, and Docker systems."
+    },
+    {
+      "id": "opportunityx-ecosystem",
+      "name": "OpportunityX Career Ecosystem",
+      "description": "Real-time opportunity discovery (Radar), free ATS resume builder (Resume), and 256-bit ECDSA credential verification (Verify)."
+    },
+    {
+      "id": "student-productivity",
+      "name": "Skeddo Attendance OS",
+      "description": "Open-source student timetable and predictive attendance margin calculator."
+    }
+  ]
+}

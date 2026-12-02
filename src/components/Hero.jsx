@@ -10,9 +10,9 @@ import { staggerContainer, fadeUpBlur, scaleIn } from '../lib/motion';
 import { useReducedMotion } from '../lib/useReducedMotion';
 
 const STATS = [
-  { icon: Layers, label: 'Startups', end: 2, suffix: '+' },
-  { icon: Code, label: 'Shipped Systems', end: 8, suffix: '+' },
-  { icon: Sparkles, label: 'Core Focus', text: 'AI/ML' },
+  { icon: Layers, label: 'Ventures', end: 2, suffix: '' },
+  { icon: Code, label: 'Shipped Systems', end: 10, suffix: '+' },
+  { icon: Sparkles, label: 'Core Focus', text: 'Full-Stack AI' },
   { icon: CheckCircle, label: 'Status', text: 'Live' },
 ];
 
@@ -31,7 +31,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-4 sm:px-6 pb-16 pt-28 sm:pt-32 md:pt-36"
+      className="relative flex min-h-[88svh] items-start overflow-hidden px-4 sm:px-6 pb-16 pt-20 sm:pt-24 md:pt-24"
     >
       <div className="absolute inset-0 grid-bg-overlay opacity-40 pointer-events-none" />
 
@@ -126,15 +126,19 @@ export default function Hero() {
             {STATS.map(({ icon: Icon, label, end, suffix, text }) => (
               <div
                 key={label}
-                className="glass-card flex flex-col gap-1.5 rounded-2xl p-3.5"
+                className="glass-card flex flex-col justify-between gap-1.5 rounded-2xl p-3.5"
               >
-                <div className="flex items-center gap-2 text-text-muted">
-                  <Icon className="h-3.5 w-3.5" style={{ color: 'var(--color-accent-brand)' }} />
-                  <span className="font-mono text-[10px] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-text-muted">
+                  <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--color-accent-brand)' }} />
+                  <span className="font-mono text-[10px] uppercase tracking-wider truncate">
                     {label}
                   </span>
                 </div>
-                <span className="text-xl font-bold tracking-tight text-text-primary font-mono">
+                <span
+                  className={`font-bold tracking-tight text-text-primary font-mono leading-tight ${
+                    text && text.length > 6 ? 'text-sm' : 'text-xl'
+                  }`}
+                >
                   {text ? text : <CountUp end={end} suffix={suffix} />}
                 </span>
               </div>
@@ -177,7 +181,7 @@ export default function Hero() {
                 <picture className="h-full w-full">
                   <source srcSet="/anurag.webp" type="image/webp" />
                   <img
-                    src="/anurag.jpg"
+                    src="/anurag.webp"
                     alt="Anurag Verma Software Engineer"
                     width="400"
                     height="400"

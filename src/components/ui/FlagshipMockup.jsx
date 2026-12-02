@@ -408,12 +408,13 @@ export default function FlagshipMockup({ project, onOpenModal }) {
             <div className="flex items-center justify-between border-b border-border-subtle pb-2.5">
               <div className="flex items-center gap-2">
                 <img
-                  src="/brand/masters/master-logo-dark.png"
+                  src="/brand/icon/dark/opportunityx-icon-dark-96.webp"
                   alt="Skeddo Attendance Dashboard"
                   width="20"
                   height="20"
                   className="h-5 w-5 object-contain"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="font-mono text-xs font-bold text-text-primary">
                   Skeddo Attendance Dashboard

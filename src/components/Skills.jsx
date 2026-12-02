@@ -42,9 +42,10 @@ export default function Skills() {
       intro="Structured across core languages, scalable backends, real-time infrastructure, and user interfaces."
     >
       {/* Category Filter Pills */}
-      <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+      <div role="group" aria-label="Filter technical competencies by domain" className="mb-10 flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
+          aria-pressed={activeTab === 'all'}
           onClick={() => setActiveTab('all')}
           className={`rounded-full px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
             activeTab === 'all'
@@ -63,6 +64,7 @@ export default function Skills() {
             <button
               key={cat.id}
               type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveTab(cat.id)}
               className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                 isActive
